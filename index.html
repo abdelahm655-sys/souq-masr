@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سوق مصر</title>
+  <title>سوق مصر</title><link rel="manifest" href="./manifest.json">
+  
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { font-family: Tahoma, Arial, sans-serif; margin: 0; background: #f2f4f5; color: #002f34; padding-bottom: 72px; }
@@ -354,5 +355,12 @@
       loadAds();
     })();
   </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+<script>
+  
 </body>
 </html>
