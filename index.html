@@ -10,7 +10,6 @@
     body{margin:0;background:var(--bg);color:var(--t);padding-bottom:84px}
     .hero{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;padding:16px}
     .hero-top{display:flex;justify-content:space-between;align-items:center}
-    .pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:700}
     .search{margin-top:14px;background:#fff;border-radius:14px;padding:6px;display:flex;gap:8px}
     .search input{flex:1;border:0;outline:0;padding:8px 10px;font-size:15px}
     .search button{background:var(--y);border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer}
@@ -22,6 +21,7 @@
     .card{background:var(--card);border:1px solid var(--b);border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
     .card img{width:100%;height:175px;object-fit:cover;display:block;background:#e9efec}
     .fav{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:18px}
+    .time-badge{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--g2);background:#eaf4f0;padding:3px 8px;border-radius:999px}
     .card-b{padding:10px}
     .price{font-size:18px;font-weight:900}
     .title{font-size:14px;color:var(--m);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -35,7 +35,7 @@
     .btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
     .btn-g{background:var(--g);color:#fff}
     .btn-d{background:#c62828;color:#fff;margin-top:8px}
-    .status{font-size:12px;opacity:.9;margin-top:6px}
+    .status{font-size:12px;margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.22)}
   </style>
 </head>
 <body>
@@ -45,15 +45,14 @@
         <div style="font-size:24px;font-weight:900">سوق مصر 🇪🇬</div>
         <div style="font-size:12px;opacity:.9">SOUQ MASR · بيع واشتري بسهولة</div>
       </div>
-      <button class="pill" id="authBtn">حسابي</button>
     </div>
     <h1 style="margin:14px 0 4px;font-size:26px">هتلاقي اللي بتدور عليه</h1>
     <div style="font-size:14px;opacity:.92">إعلانات ومنتجات من كل مكان في مصر</div>
     <div class="search">
-      <input id="q" placeholder="بتدور على إيه؟ مثال: آيفون 13" />
+      <input id="q" placeholder="بتدور على إيه؟ مثال: آيفون 13 أو كنبة" />
       <button id="searchBtn">بحث</button>
     </div>
-    <div class="status" id="syncStatus">وضع الاتصال: جاري التحقق...</div>
+    <div class="status" id="syncStatus">جاري الاتصال بقاعدة البيانات...</div>
   </section>
 
   <div class="toolbar">
@@ -67,14 +66,20 @@
       <option value="الجيزة">الجيزة</option>
       <option value="القاهرة">القاهرة</option>
       <option value="الإسكندرية">الإسكندرية</option>
+      <option value="الدقهلية">الدقهلية</option>
     </select>
   </div>
 
   <div class="toolbar" id="cats">
     <button class="chip active" data-c="الكل">الكل</button>
     <button class="chip" data-c="موبايلات">موبايلات</button>
-    <button class="chip" data-c="إلكترونيات">إلكترونيات</button>
     <button class="chip" data-c="سيارات">سيارات</button>
+    <button class="chip" data-c="عقارات">عقارات</button>
+    <button class="chip" data-c="أثاث وديكور">أثاث وديكور</button>
+    <button class="chip" data-c="إلكترونيات وأجهزة">إلكترونيات وأجهزة</button>
+    <button class="chip" data-c="ملابس وموضة">ملابس وموضة</button>
+    <button class="chip" data-c="وظائف وخدمات">وظائف وخدمات</button>
+    <button class="chip" data-c="أخرى">أخرى</button>
   </div>
 
   <main class="wrap">
@@ -89,17 +94,18 @@
     <button id="openAdd">＋<br>إضافة</button>
   </nav>
 
-  <!-- Add Modal -->
   <div class="modal" id="addModal">
     <div class="box">
       <h3>إضافة إعلان أونلاين</h3>
       <input id="title" placeholder="عنوان الإعلان" />
       <input id="price" type="number" placeholder="السعر بالجنيه" />
       <select id="cat">
-        <option>موبايلات</option><option>إلكترونيات</option><option>سيارات</option>
+        <option>موبايلات</option><option>سيارات</option><option>عقارات</option>
+        <option>أثاث وديكور</option><option>إلكترونيات وأجهزة</option>
+        <option>ملابس وموضة</option><option>وظائف وخدمات</option><option>أخرى</option>
       </select>
       <select id="gov">
-        <option>الجيزة</option><option>القاهرة</option><option>الإسكندرية</option>
+        <option>الجيزة</option><option>القاهرة</option><option>الإسكندرية</option><option>الدقهلية</option>
       </select>
       <input id="days" type="number" value="7" placeholder="مدة الإعلان بالأيام" />
       <input id="imgFile" type="file" accept="image/*" />
@@ -109,7 +115,6 @@
     </div>
   </div>
 
-  <!-- Detail Modal -->
   <div class="modal" id="detailModal">
     <div class="box" id="detailBox"></div>
   </div>
@@ -117,12 +122,11 @@
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-    // ضع بيانات مشروعك من Supabase هنا:
-    const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+    const SUPABASE_URL = 'https://vmicpxhdsajgpezlpejv.supabase.co';
+    const SUPABASE_ANON_KEY = 'Sb_publishable_DJEXlSezYtAbNrWzjO249Q_9dfHENq8';
 
-    const configured = !SUPABASE_URL.includes('YOUR_PROJECT');
-    const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const syncStatus = document.getElementById('syncStatus');
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const deviceId = localStorage.getItem('sm_device_id') || (() => {
       const id = 'dev_' + crypto.randomUUID();
@@ -134,69 +138,93 @@
     let favs = JSON.parse(localStorage.getItem('sm_favs') || '[]');
     let tab = 'home', cat = 'الكل';
 
-    const syncStatus = document.getElementById('syncStatus');
+    function timeAgo(iso) {
+      const diffSec = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      const mins = Math.floor(diffSec / 60);
+      const hours = Math.floor(mins / 60);
+      const days = Math.floor(hours / 24);
+      if (days > 0) return `نُشر منذ ${days} ${days === 1 ? 'يوم' : days === 2 ? 'يومين' : 'أيام'}`;
+      if (hours > 0) return `نُشر منذ ${hours} ${hours === 1 ? 'ساعة' : hours === 2 ? 'ساعتين' : 'ساعات'}`;
+      return `نُشر منذ ${Math.max(1, mins)} دقيقة`;
+    }
+
+    function compressToBlob(file, maxW = 900, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((b) => b ? resolve(b) : reject(new Error('فشل ضغط الصورة')), 'image/jpeg', quality);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
 
     async function fetchAds() {
-      if (!configured) {
-        syncStatus.textContent = 'تنبيه: لم يتم ربط Supabase بعد (يعمل مؤقتًا محليًا فقط)';
-        ads = JSON.parse(localStorage.getItem('sm_fallback_ads') || '[]');
-        render();
-        return;
-      }
-      const { data, error } = await supabase
-        .from('ads')
-        .select('*')
-        .order('created_at', { ascending: false });
-
+      const { data, error } = await supabase.from('ads').select('*').order('created_at', { ascending: false });
       if (error) {
-        syncStatus.textContent = 'تعذر الاتصال بقاعدة البيانات: ' + error.message;
+        syncStatus.textContent = '❌ خطأ في قاعدة البيانات: ' + error.message;
         return;
       }
-      syncStatus.textContent = 'متصل أونلاين بقاعدة البيانات (يظهر على كل الأجهزة)';
+      syncStatus.textContent = '✅ أونلاين مباشر — الإعلانات والصور تظهر على كل التليفونات';
       ads = data || [];
       render();
     }
 
     async function uploadImage(file) {
       if (!file) return '';
-      if (!configured) return URL.createObjectURL(file);
-      const path = `${deviceId}/${Date.now()}_${file.name.replace(/\s+/g,'_')}`;
-      const { error } = await supabase.storage.from('ad-images').upload(path, file);
+      const blob = await compressToBlob(file);
+      const path = `${deviceId}/${Date.now()}.jpg`;
+      const { error } = await supabase.storage.from('ad-images').upload(path, blob, { contentType: 'image/jpeg' });
       if (error) throw error;
       return supabase.storage.from('ad-images').getPublicUrl(path).data.publicUrl;
     }
 
     document.getElementById('saveAd').onclick = async () => {
+      const btn = document.getElementById('saveAd');
       const title = document.getElementById('title').value.trim();
       const price = Number(document.getElementById('price').value);
       if (!title || !price) return alert('اكتب العنوان والسعر');
 
-      const file = document.getElementById('imgFile').files[0];
-      const image_url = await uploadImage(file);
+      btn.disabled = true;
+      btn.textContent = 'جاري الرفع...';
+      try {
+        const file = document.getElementById('imgFile').files[0];
+        const image_url = await uploadImage(file);
 
-      const payload = {
-        title,
-        price,
-        category: document.getElementById('cat').value,
-        governorate: document.getElementById('gov').value,
-        duration_days: Number(document.getElementById('days').value || 7),
-        description: document.getElementById('desc').value.trim(),
-        image_url,
-        owner_id: deviceId
-      };
+        const { error } = await supabase.from('ads').insert({
+          title,
+          price,
+          category: document.getElementById('cat').value,
+          governorate: document.getElementById('gov').value,
+          duration_days: Number(document.getElementById('days').value || 7),
+          description: document.getElementById('desc').value.trim(),
+          image_url,
+          owner_id: deviceId
+        });
+        if (error) throw error;
 
-      if (!configured) {
-        payload.id = Date.now().toString();
-        payload.created_at = new Date().toISOString();
-        ads.unshift(payload);
-        localStorage.setItem('sm_fallback_ads', JSON.stringify(ads));
-        closeModals(); render(); return;
+        document.getElementById('title').value = '';
+        document.getElementById('price').value = '';
+        document.getElementById('desc').value = '';
+        document.getElementById('imgFile').value = '';
+        closeModals();
+        await fetchAds();
+      } catch (err) {
+        alert('فشل النشر: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'نشر الإعلان';
       }
-
-      const { error } = await supabase.from('ads').insert(payload);
-      if (error) return alert('فشل النشر: ' + error.message);
-      closeModals();
-      await fetchAds();
     };
 
     function render() {
@@ -209,7 +237,11 @@
       if (tab === 'favs') list = list.filter(a => favs.includes(a.id));
       if (cat !== 'الكل') list = list.filter(a => a.category === cat);
       if (gov !== 'الكل') list = list.filter(a => a.governorate === gov);
-      if (q) list = list.filter(a => (a.title || '').toLowerCase().includes(q));
+      if (q) list = list.filter(a =>
+        (a.title || '').toLowerCase().includes(q) ||
+        (a.category || '').toLowerCase().includes(q) ||
+        (a.description || '').toLowerCase().includes(q)
+      );
 
       if (sort === 'low') list.sort((a,b) => a.price - b.price);
       if (sort === 'high') list.sort((a,b) => b.price - a.price);
@@ -217,14 +249,14 @@
       document.getElementById('heading').textContent =
         tab === 'mine' ? 'إعلاناتي' : tab === 'favs' ? 'المفضلة' : 'أحدث الإعلانات';
 
-      const grid = document.getElementById('grid');
-      grid.innerHTML = list.map(a => `
+      document.getElementById('grid').innerHTML = list.map(a => `
         <div class="card" onclick="openDetail('${a.id}')">
           <button class="fav" onclick="event.stopPropagation();toggleFav('${a.id}')">${favs.includes(a.id)?'❤️':'🤍'}</button>
           <img src="${a.image_url || 'https://via.placeholder.com/400x300?text=Souq+Masr'}" />
           <div class="card-b">
             <div class="price">${Number(a.price).toLocaleString('ar-EG')} ج.م</div>
             <div class="title">${a.title}</div>
+            <span class="time-badge">🕒 ${timeAgo(a.created_at)}</span>
           </div>
         </div>
       `).join('') || '<p>لا توجد إعلانات.</p>';
@@ -244,6 +276,7 @@
         <img src="${a.image_url || ''}" style="width:100%;height:220px;object-fit:cover;border-radius:12px" />
         <h3>${a.title}</h3>
         <div class="price">${Number(a.price).toLocaleString('ar-EG')} ج.م</div>
+        <p><strong>نزل:</strong> ${timeAgo(a.created_at)}</p>
         <p>${a.governorate || ''} · ${a.category || ''} · مدة الإعلان: ${a.duration_days || 7} أيام</p>
         <p>${a.description || ''}</p>
         ${canDel ? `<button class="btn btn-d" onclick="deleteAd('${a.id}')">حذف الإعلان</button>` : ''}
@@ -253,16 +286,10 @@
     };
 
     window.deleteAd = async (id) => {
-      if (configured) {
-        const { error } = await supabase.from('ads').delete().eq('id', id).eq('owner_id', deviceId);
-        if (error) return alert(error.message);
-        closeModals();
-        await fetchAds();
-      } else {
-        ads = ads.filter(x => String(x.id) !== String(id));
-        localStorage.setItem('sm_fallback_ads', JSON.stringify(ads));
-        closeModals(); render();
-      }
+      const { error } = await supabase.from('ads').delete().eq('id', id).eq('owner_id', deviceId);
+      if (error) return alert(error.message);
+      closeModals();
+      await fetchAds();
     };
 
     window.closeModals = () => document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
@@ -279,9 +306,7 @@
     ['q','sortSel','govSel'].forEach(id => document.getElementById(id).addEventListener('input', render));
     document.getElementById('searchBtn').onclick = render;
 
-    if (configured) {
-      supabase.channel('ads-live').on('postgres_changes', { event: '*', schema: 'public', table: 'ads' }, fetchAds).subscribe();
-    }
+    supabase.channel('ads-live').on('postgres_changes', { event: '*', schema: 'public', table: 'ads' }, fetchAds).subscribe();
     fetchAds();
   </script>
 </body>
