@@ -1,85 +1,288 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#063b32">
-<title>سوق مصر | SOUQ MASR</title>
-<style>
-:root{--green:#064b3e;--green2:#08745c;--gold:#f3b544;--bg:#f4f6f5;--ink:#172521;--muted:#71807b;--line:#e4eae7;--white:#fff;--red:#c83f42}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.top{background:linear-gradient(120deg,#063b32,#08745c);color:#fff;padding:18px 16px 22px}.wrap{max-width:1100px;margin:auto}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{font-size:25px;margin:0}.brand small{display:block;color:#cbe5dc;font-size:12px;margin-top:4px}.pill{background:#ffffff20;border:1px solid #ffffff45;color:#fff;padding:9px 13px;border-radius:30px}.hero{margin-top:20px}.hero h2{font-size:22px;margin:0 0 7px}.hero p{color:#d8eee7;margin:0 0 15px;font-size:14px}.searchbar{display:flex;gap:8px;background:#fff;padding:7px;border-radius:14px}.searchbar input{border:0;outline:0;flex:1;min-width:0;padding:9px;color:#172521}.searchbar button,.primary{background:var(--gold);color:#30230a;padding:11px 17px;border-radius:10px;font-weight:bold}.main{max-width:1100px;margin:18px auto;padding:0 14px 100px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:15px 0}.toolbar select{background:#fff;border:1px solid var(--line);padding:10px;border-radius:10px;color:var(--ink)}.categories{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.cat{white-space:nowrap;background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:30px;color:#42534d}.cat.active{background:var(--green);color:#fff;border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #10251b08;position:relative}.photo{height:175px;background:#e8eeeb;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.noimg{color:#87958f;font-size:14px}.heart{position:absolute;top:10px;left:10px;background:#fff;color:#a33;border-radius:50%;width:35px;height:35px;font-size:19px;box-shadow:0 2px 8px #0002}.cardbody{padding:12px}.price{color:var(--green);font-size:20px;font-weight:bold;margin:0 0 7px}.card h3{font-size:15px;margin:0 0 8px;line-height:1.5}.meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}.empty{background:#fff;border:1px dashed #cbd7d1;border-radius:15px;text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}.dock{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.dockin{max-width:650px;width:100%;display:flex;justify-content:space-around}.dock button{background:#fff;color:#5b6a64;padding:11px 8px 9px;min-width:70px;font-size:12px}.dock button b{display:block;font-size:20px;margin-bottom:3px}.dock button.active{color:var(--green);font-weight:bold}.modal{position:fixed;inset:0;background:#071b16a6;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.show{display:flex}.sheet{background:#fff;border-radius:20px 20px 12px 12px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:18px}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sheethead h2{margin:0;font-size:20px}.x{background:#edf2ef;border-radius:50%;width:34px;height:34px;font-size:20px}.field{margin:11px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #dce5e0;border-radius:10px;outline-color:var(--green2);background:#fff}.field textarea{min-height:85px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions button{padding:11px 15px;border-radius:10px}.green{background:var(--green);color:#fff}.light{background:#edf3f0;color:var(--green)}.danger{background:#fff0f0;color:var(--red)}.hint{font-size:12px;color:var(--muted);line-height:1.7}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.preview img{width:75px;height:75px;object-fit:cover;border-radius:9px}.detailimg{width:100%;max-height:330px;object-fit:contain;background:#edf2ef;border-radius:12px}.detailthumbs{display:flex;gap:7px;overflow:auto;margin:8px 0}.detailthumbs img{width:65px;height:60px;object-fit:cover;border-radius:8px}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#172d26;color:white;padding:12px 18px;border-radius:12px;z-index:30;display:none;max-width:90%;text-align:center}.toast.show{display:block}.adminbox{background:#f3f8f5;border:1px solid #dce9e2;padding:12px;border-radius:12px;margin-top:12px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:155px}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:135px}.cardbody{padding:10px}.price{font-size:18px}.card h3{font-size:13px}.brand h1{font-size:21px}.hero h2{font-size:19px}.main{padding-left:10px;padding-right:10px}.row2{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوق مصر</title>
+  <style>
+    :root { --g:#0b6b4f; --g2:#074b37; --y:#f4b400; --bg:#f4f7f6; --card:#fff; --t:#13201b; --m:#5e6f68; --b:#dce4e0; }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Tahoma,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--t);padding-bottom:84px}
+    .hero{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;padding:16px}
+    .hero-top{display:flex;justify-content:space-between;align-items:center}
+    .pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+    .search{margin-top:14px;background:#fff;border-radius:14px;padding:6px;display:flex;gap:8px}
+    .search input{flex:1;border:0;outline:0;padding:8px 10px;font-size:15px}
+    .search button{background:var(--y);border:0;border-radius:10px;padding:0 16px;font-weight:800;cursor:pointer}
+    .toolbar{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--b)}
+    select,.chip{border:1px solid var(--b);background:#fff;color:var(--t);padding:8px 14px;border-radius:999px;font-weight:700;white-space:nowrap;cursor:pointer}
+    .chip.active{background:var(--g2);color:#fff;border-color:var(--g2)}
+    .wrap{max-width:960px;margin:0 auto;padding:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{background:var(--card);border:1px solid var(--b);border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
+    .card img{width:100%;height:175px;object-fit:cover;display:block;background:#e9efec}
+    .fav{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:18px}
+    .card-b{padding:10px}
+    .price{font-size:18px;font-weight:900}
+    .title{font-size:14px;color:var(--m);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0;z-index:20}
+    .nav button{border:0;background:none;color:var(--m);font-weight:700;cursor:pointer}
+    .nav button.active{color:var(--g)}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:40}
+    .modal.open{display:flex}
+    .box{background:#fff;width:100%;max-width:500px;border-radius:16px;padding:16px;max-height:90vh;overflow:auto}
+    .box input,.box select,.box textarea{width:100%;margin-bottom:10px;padding:10px;border:1px solid var(--b);border-radius:10px}
+    .btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+    .btn-g{background:var(--g);color:#fff}
+    .btn-d{background:#c62828;color:#fff;margin-top:8px}
+    .status{font-size:12px;opacity:.9;margin-top:6px}
+  </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
- <div class="brand"><div><h1>سوق مصر 🇪🇬</h1><small>SOUQ MASR · بيع واشتري بسهولة</small></div><button class="pill" id="accountBtn">حسابي</button></div>
- <div class="hero"><h2>هتلاقي اللي بتدور عليه</h2><p>إعلانات ومنتجات من كل مكان في مصر</p>
-  <div class="searchbar"><input id="search" placeholder="بتدور على إيه؟ مثال: آيفون 13" autocomplete="off"><button id="searchBtn">بحث</button></div>
- </div>
-</div></header>
-<main class="main">
- <div class="toolbar"><select id="sort"><option value="new">الأحدث أولاً</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option></select><select id="locationFilter"><option value="">كل المحافظات</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>البحر الأحمر</option><option>الوادي الجديد</option></select></div>
- <nav class="categories" id="categories"></nav>
- <div id="heading" style="font-weight:bold;margin:8px 0 12px">أحدث الإعلانات</div>
- <section class="grid" id="listingGrid"></section>
-</main>
-<nav class="dock"><div class="dockin">
- <button class="active" data-tab="home"><b>⌂</b>الرئيسية</button><button data-tab="ads"><b>▣</b>إعلاناتي</button><button data-tab="fav"><b>♥</b>المفضلة</button><button data-tab="add"><b>＋</b>إضافة</button>
-</div></nav>
-<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">إضافة إعلان</h2><button class="x" id="closeModal">×</button></div><div id="modalContent"></div></div></div>
-<div class="toast" id="toast"></div>
-<script>
-const DB='souq_masr_ads_v3', USERS='souq_masr_users_v3', SESSION='souq_masr_session_v3', FAV='souq_masr_fav_v3';
-const cats=['الكل','موبايلات','إلكترونيات','سيارات','عقارات','أثاث','ملابس','أجهزة منزلية','أخرى'];
-let ads=[], users=[], session=null, favorites=[], activeCat='الكل', tab='home', editId=null, pendingImages=[], detailImage=0, admin=false;
-const $=id=>document.getElementById(id);
-function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
-function save(){try{localStorage.setItem(DB,JSON.stringify(ads));localStorage.setItem(USERS,JSON.stringify(users));localStorage.setItem(SESSION,JSON.stringify(session));localStorage.setItem(FAV,JSON.stringify(favorites));return true}catch(e){toast('مساحة التخزين في المتصفح ممتلئة. احذف بعض الإعلانات أو الصور القديمة.');return false}}
-function uid(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function norm(s){return String(s??'').toLowerCase().normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
-function money(n){return Number(n||0).toLocaleString('ar-EG')+' ج.م'}
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function openModal(title,content){$('modalTitle').textContent=title;$('modalContent').innerHTML=content;$('modal').classList.add('show')}
-function closeModal(){$('modal').classList.remove('show');pendingImages=[];editId=null}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderCats(){$('categories').innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderCats();render()})}
-function matches(ad,q){if(!q)return true;const hay=norm([ad.title,ad.description,ad.category,ad.location,ad.seller].join(' '));return norm(q).split(' ').filter(Boolean).every(word=>hay.includes(word))}
-function render(){let q=$('search').value,loc=$('locationFilter').value,sort=$('sort').value;let list=ads.filter(a=>(activeCat==='الكل'||a.category===activeCat)&&matches(a,q)&&(!loc||a.location===loc));if(tab==='ads')list=list.filter(a=>session&&a.owner===session.id);if(tab==='fav')list=list.filter(a=>favorites.includes(a.id));if(sort==='low')list.sort((a,b)=>a.price-b.price);else if(sort==='high')list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>b.created-a.created);
-$('heading').textContent=tab==='ads'?'إعلاناتي':tab==='fav'?'إعلاناتي المفضلة':q?`نتائج البحث عن: ${q}`:'أحدث الإعلانات';
-$('listingGrid').innerHTML=list.length?list.map(a=>`<article class="card"><button class="heart" data-fav="${a.id}" title="المفضلة">${favorites.includes(a.id)?'♥':'♡'}</button><div class="photo" data-open="${a.id}">${a.images?.[0]?`<img src="${a.images[0]}" alt="">`:'<span class="noimg">لا توجد صورة</span>'}</div><div class="cardbody" data-open="${a.id}"><p class="price">${money(a.price)}</p><h3>${safe(a.title)}</h3><div class="meta"><span>${safe(a.location||'مصر')}</span><span>${safe(a.category)}</span></div></div></article>`).join(''):'<div class="empty">مفيش إعلانات مطابقة لبحثك حالياً.<br>جرّب كلمة تانية أو امسح البحث.</div>';
-document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>showDetail(el.dataset.open));document.querySelectorAll('[data-fav]').forEach(el=>el.onclick=e=>{e.stopPropagation();toggleFav(el.dataset.fav)});
-}
-function toggleFav(id){if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);else favorites.push(id);save();render()}
-function addForm(ad={}){editId=ad.id||null;pendingImages=[...(ad.images||[])];const isEdit=!!ad.id;openModal(isEdit?'تعديل الإعلان':'إضافة إعلان',`
-<form id="adForm">
-<div class="field"><label>اسم المنتج *</label><input id="fTitle" required maxlength="90" value="${safe(ad.title||'')}" placeholder="مثال: آيفون 13 برو ماكس"></div>
-<div class="row2"><div class="field"><label>السعر بالجنيه *</label><input id="fPrice" required type="number" min="0" value="${safe(ad.price??'')}" placeholder="20000"></div><div class="field"><label>القسم *</label><select id="fCat">${cats.filter(c=>c!=='الكل').map(c=>`<option ${ad.category===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
-<div class="row2"><div class="field"><label>المحافظة</label><select id="fLoc">${['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','مطروح','شمال سيناء','جنوب سيناء','البحر الأحمر','الوادي الجديد'].map(c=>`<option ${ad.location===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>اسم البائع</label><input id="fSeller" maxlength="50" value="${safe(ad.seller||session?.name||'')}"></div></div>
-<div class="field"><label>رقم الهاتف / واتساب</label><input id="fPhone" inputmode="tel" maxlength="20" value="${safe(ad.phone||session?.phone||'')}" placeholder="01xxxxxxxxx"></div>
-<div class="field"><label>وصف الإعلان</label><textarea id="fDesc" maxlength="1200" placeholder="اكتب تفاصيل المنتج...">${safe(ad.description||'')}</textarea></div>
-<div class="field"><label>صور الإعلان</label><input id="fImages" type="file" accept="image/*" multiple><div class="hint">اختار صور بأي حجم. التطبيق هيقلل حجمها تلقائيًا ويحاول يجهزها للرفع داخل المتصفح.</div><div class="preview" id="previews"></div></div>
-<div class="actions"><button class="green" type="submit">${isEdit?'حفظ التعديلات':'نشر الإعلان'}</button><button class="light" type="button" id="cancelForm">إلغاء</button></div></form>`);
-renderPreviews();$('fImages').onchange=async e=>{const files=[...e.target.files];for(const file of files){if(!file.type.startsWith('image/')){toast('اختار ملفات صور فقط');continue}try{const data=await compressImage(file);pendingImages.push(data);renderPreviews()}catch(err){toast('الصورة دي لم نقدر نقرأها، جرّب صورة أخرى.')}}e.target.value=''};
-$('cancelForm').onclick=closeModal;
-$('adForm').onsubmit=e=>{e.preventDefault();const item={id:editId||uid(),title:$('fTitle').value.trim(),price:Number($('fPrice').value),category:$('fCat').value,location:$('fLoc').value,seller:$('fSeller').value.trim(),phone:$('fPhone').value.trim(),description:$('fDesc').value.trim(),images:pendingImages,owner:editId?(ads.find(a=>a.id===editId)?.owner||session.id):session.id,created:editId?(ads.find(a=>a.id===editId)?.created||Date.now()):Date.now()};if(!item.title||!Number.isFinite(item.price)||item.price<0){toast('راجع اسم المنتج والسعر');return}if(editId)ads=ads.map(a=>a.id===editId?item:a);else ads.unshift(item);if(save()){closeModal();tab='ads';setTab('ads');toast('تم حفظ الإعلان بنجاح')}}
-}
-function renderPreviews(){$('previews').innerHTML=pendingImages.map((src,i)=>`<div style="position:relative"><img src="${src}"><button type="button" data-remove="${i}" style="position:absolute;top:-6px;left:-6px;background:#b52c32;color:white;border-radius:50%;width:22px;height:22px">×</button></div>`).join('');document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{pendingImages.splice(Number(b.dataset.remove),1);renderPreviews()})}
-async function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const max=1500,scale=Math.min(1,max/Math.max(img.width,img.height));const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);let q=.84,data=canvas.toDataURL('image/jpeg',q);while(data.length>850000&&q>.42){q-=.08;data=canvas.toDataURL('image/jpeg',q)}resolve(data)};img.src=reader.result};reader.readAsDataURL(file)})}
-function showDetail(id){const a=ads.find(x=>x.id===id);if(!a)return;detailImage=0;const pics=a.images||[];openModal('تفاصيل الإعلان',`<div id="detailPhoto">${pics[0]?`<img class="detailimg" src="${pics[0]}">`:'<div class="empty">لا توجد صور</div>'}</div><div class="detailthumbs">${pics.map((p,i)=>`<img data-thumb="${i}" src="${p}">`).join('')}</div><h2 style="margin:10px 0">${safe(a.title)}</h2><div class="price">${money(a.price)}</div><p>${safe(a.description||'لا يوجد وصف')}</p><p class="hint">القسم: ${safe(a.category)} · المحافظة: ${safe(a.location||'غير محدد')}</p><p><b>البائع:</b> ${safe(a.seller||'غير محدد')}</p><div class="actions">${a.phone?`<button class="green" id="callSeller">اتصال بالبائع</button><button class="light" id="waSeller">واتساب</button>`:''}<button class="light" id="detailFav">${favorites.includes(a.id)?'إزالة من المفضلة':'إضافة للمفضلة'}</button>${session&&a.owner===session.id?`<button class="light" id="editAd">تعديل</button><button class="danger" id="deleteAd">حذف</button>`:''}${admin?`<button class="danger" id="adminDelete">حذف كمدير</button>`:''}</div>`);
-document.querySelectorAll('[data-thumb]').forEach(b=>b.onclick=()=>{$('detailPhoto').innerHTML=`<img class="detailimg" src="${pics[Number(b.dataset.thumb)]}">`});
-if(a.phone){$('callSeller').onclick=()=>location.href='tel:'+a.phone.replace(/[^\d+]/g,'');$('waSeller').onclick=()=>{let n=a.phone.replace(/\D/g,'');if(n.startsWith('0'))n='2'+n;window.open('https://wa.me/'+n,'_blank')}}
-$('detailFav').onclick=()=>{toggleFav(id);showDetail(id)};if($('editAd'))$('editAd').onclick=()=>addForm(a);if($('deleteAd'))$('deleteAd').onclick=()=>deleteAd(id);if($('adminDelete'))$('adminDelete').onclick=()=>deleteAd(id)}
-function deleteAd(id){if(!confirm('متأكد إنك عايز تحذف الإعلان؟'))return;ads=ads.filter(a=>a.id!==id);save();closeModal();render();toast('تم حذف الإعلان')}
-function setTab(t){tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='add'){if(!session){accountForm('سجل الدخول الأول عشان تضيف إعلان');return}addForm();return}render()}
-function accountForm(note=''){openModal('حساب سوق مصر',`${note?`<p class="hint">${safe(note)}</p>`:''}<div class="field"><label>الاسم</label><input id="uName" placeholder="اسمك"></div><div class="field"><label>رقم الهاتف</label><input id="uPhone" placeholder="01xxxxxxxxx"></div><div class="actions"><button class="green" id="loginBtn">دخول / إنشاء حساب محلي</button>${session?'<button class="danger" id="logoutBtn">تسجيل خروج</button>':''}<button class="light" id="adminBtn">تجربة وضع المدير</button></div><p class="hint">الحسابات في هذه النسخة تجريبية ومحفوظة على هذا الجهاز فقط، وليست تسجيل دخول آمنًا على الإنترنت.</p><div class="adminbox"><b>وضع المدير التجريبي</b><p class="hint">اكتب الرمز DEMO-ADMIN لتفعيل أدوات الإدارة التجريبية.</p><input id="adminCode" placeholder="رمز المدير"></div>`);
-$('loginBtn').onclick=()=>{let name=$('uName').value.trim(),phone=$('uPhone').value.trim();if(!name){toast('اكتب اسمك');return}let u=users.find(x=>x.phone===phone&&phone);if(!u){u={id:uid(),name,phone};users.push(u)}session=u;save();closeModal();toast('أهلاً بيك في سوق مصر');render()};
-if($('logoutBtn'))$('logoutBtn').onclick=()=>{session=null;admin=false;save();closeModal();render();toast('تم تسجيل الخروج')};
-$('adminBtn').onclick=()=>{if($('adminCode').value.trim()==='DEMO-ADMIN'){admin=true;closeModal();toast('تم تفعيل وضع المدير التجريبي');render()}else toast('الرمز غير صحيح')}}
-$('accountBtn').onclick=()=>accountForm();$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-$('search').oninput=render;$('searchBtn').onclick=render;$('sort').onchange=render;$('locationFilter').onchange=render;
-ads=read(DB,[]);users=read(USERS,[]);session=read(SESSION,null);favorites=read(FAV,[]);renderCats();render();
-</script>
-</body></html>
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div style="font-size:24px;font-weight:900">سوق مصر 🇪🇬</div>
+        <div style="font-size:12px;opacity:.9">SOUQ MASR · بيع واشتري بسهولة</div>
+      </div>
+      <button class="pill" id="authBtn">حسابي</button>
+    </div>
+    <h1 style="margin:14px 0 4px;font-size:26px">هتلاقي اللي بتدور عليه</h1>
+    <div style="font-size:14px;opacity:.92">إعلانات ومنتجات من كل مكان في مصر</div>
+    <div class="search">
+      <input id="q" placeholder="بتدور على إيه؟ مثال: آيفون 13" />
+      <button id="searchBtn">بحث</button>
+    </div>
+    <div class="status" id="syncStatus">وضع الاتصال: جاري التحقق...</div>
+  </section>
+
+  <div class="toolbar">
+    <select id="sortSel">
+      <option value="new">الأحدث أولاً</option>
+      <option value="low">الأقل سعرًا</option>
+      <option value="high">الأعلى سعرًا</option>
+    </select>
+    <select id="govSel">
+      <option value="الكل">كل المحافظات</option>
+      <option value="الجيزة">الجيزة</option>
+      <option value="القاهرة">القاهرة</option>
+      <option value="الإسكندرية">الإسكندرية</option>
+    </select>
+  </div>
+
+  <div class="toolbar" id="cats">
+    <button class="chip active" data-c="الكل">الكل</button>
+    <button class="chip" data-c="موبايلات">موبايلات</button>
+    <button class="chip" data-c="إلكترونيات">إلكترونيات</button>
+    <button class="chip" data-c="سيارات">سيارات</button>
+  </div>
+
+  <main class="wrap">
+    <h2 id="heading" style="margin:8px 0 12px">أحدث الإعلانات</h2>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-tab="home">🏠<br>الرئيسية</button>
+    <button data-tab="mine">🗂️<br>إعلاناتي</button>
+    <button data-tab="favs">🖤<br>المفضلة</button>
+    <button id="openAdd">＋<br>إضافة</button>
+  </nav>
+
+  <!-- Add Modal -->
+  <div class="modal" id="addModal">
+    <div class="box">
+      <h3>إضافة إعلان أونلاين</h3>
+      <input id="title" placeholder="عنوان الإعلان" />
+      <input id="price" type="number" placeholder="السعر بالجنيه" />
+      <select id="cat">
+        <option>موبايلات</option><option>إلكترونيات</option><option>سيارات</option>
+      </select>
+      <select id="gov">
+        <option>الجيزة</option><option>القاهرة</option><option>الإسكندرية</option>
+      </select>
+      <input id="days" type="number" value="7" placeholder="مدة الإعلان بالأيام" />
+      <input id="imgFile" type="file" accept="image/*" />
+      <textarea id="desc" placeholder="تفاصيل الإعلان"></textarea>
+      <button class="btn btn-g" id="saveAd">نشر الإعلان</button>
+      <button class="btn" onclick="closeModals()">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal" id="detailModal">
+    <div class="box" id="detailBox"></div>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    // ضع بيانات مشروعك من Supabase هنا:
+    const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+
+    const configured = !SUPABASE_URL.includes('YOUR_PROJECT');
+    const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const deviceId = localStorage.getItem('sm_device_id') || (() => {
+      const id = 'dev_' + crypto.randomUUID();
+      localStorage.setItem('sm_device_id', id);
+      return id;
+    })();
+
+    let ads = [];
+    let favs = JSON.parse(localStorage.getItem('sm_favs') || '[]');
+    let tab = 'home', cat = 'الكل';
+
+    const syncStatus = document.getElementById('syncStatus');
+
+    async function fetchAds() {
+      if (!configured) {
+        syncStatus.textContent = 'تنبيه: لم يتم ربط Supabase بعد (يعمل مؤقتًا محليًا فقط)';
+        ads = JSON.parse(localStorage.getItem('sm_fallback_ads') || '[]');
+        render();
+        return;
+      }
+      const { data, error } = await supabase
+        .from('ads')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        syncStatus.textContent = 'تعذر الاتصال بقاعدة البيانات: ' + error.message;
+        return;
+      }
+      syncStatus.textContent = 'متصل أونلاين بقاعدة البيانات (يظهر على كل الأجهزة)';
+      ads = data || [];
+      render();
+    }
+
+    async function uploadImage(file) {
+      if (!file) return '';
+      if (!configured) return URL.createObjectURL(file);
+      const path = `${deviceId}/${Date.now()}_${file.name.replace(/\s+/g,'_')}`;
+      const { error } = await supabase.storage.from('ad-images').upload(path, file);
+      if (error) throw error;
+      return supabase.storage.from('ad-images').getPublicUrl(path).data.publicUrl;
+    }
+
+    document.getElementById('saveAd').onclick = async () => {
+      const title = document.getElementById('title').value.trim();
+      const price = Number(document.getElementById('price').value);
+      if (!title || !price) return alert('اكتب العنوان والسعر');
+
+      const file = document.getElementById('imgFile').files[0];
+      const image_url = await uploadImage(file);
+
+      const payload = {
+        title,
+        price,
+        category: document.getElementById('cat').value,
+        governorate: document.getElementById('gov').value,
+        duration_days: Number(document.getElementById('days').value || 7),
+        description: document.getElementById('desc').value.trim(),
+        image_url,
+        owner_id: deviceId
+      };
+
+      if (!configured) {
+        payload.id = Date.now().toString();
+        payload.created_at = new Date().toISOString();
+        ads.unshift(payload);
+        localStorage.setItem('sm_fallback_ads', JSON.stringify(ads));
+        closeModals(); render(); return;
+      }
+
+      const { error } = await supabase.from('ads').insert(payload);
+      if (error) return alert('فشل النشر: ' + error.message);
+      closeModals();
+      await fetchAds();
+    };
+
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const gov = document.getElementById('govSel').value;
+      const sort = document.getElementById('sortSel').value;
+
+      let list = [...ads];
+      if (tab === 'mine') list = list.filter(a => a.owner_id === deviceId);
+      if (tab === 'favs') list = list.filter(a => favs.includes(a.id));
+      if (cat !== 'الكل') list = list.filter(a => a.category === cat);
+      if (gov !== 'الكل') list = list.filter(a => a.governorate === gov);
+      if (q) list = list.filter(a => (a.title || '').toLowerCase().includes(q));
+
+      if (sort === 'low') list.sort((a,b) => a.price - b.price);
+      if (sort === 'high') list.sort((a,b) => b.price - a.price);
+
+      document.getElementById('heading').textContent =
+        tab === 'mine' ? 'إعلاناتي' : tab === 'favs' ? 'المفضلة' : 'أحدث الإعلانات';
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = list.map(a => `
+        <div class="card" onclick="openDetail('${a.id}')">
+          <button class="fav" onclick="event.stopPropagation();toggleFav('${a.id}')">${favs.includes(a.id)?'❤️':'🤍'}</button>
+          <img src="${a.image_url || 'https://via.placeholder.com/400x300?text=Souq+Masr'}" />
+          <div class="card-b">
+            <div class="price">${Number(a.price).toLocaleString('ar-EG')} ج.م</div>
+            <div class="title">${a.title}</div>
+          </div>
+        </div>
+      `).join('') || '<p>لا توجد إعلانات.</p>';
+    }
+
+    window.toggleFav = (id) => {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      localStorage.setItem('sm_favs', JSON.stringify(favs));
+      render();
+    };
+
+    window.openDetail = (id) => {
+      const a = ads.find(x => String(x.id) === String(id));
+      if (!a) return;
+      const canDel = a.owner_id === deviceId;
+      document.getElementById('detailBox').innerHTML = `
+        <img src="${a.image_url || ''}" style="width:100%;height:220px;object-fit:cover;border-radius:12px" />
+        <h3>${a.title}</h3>
+        <div class="price">${Number(a.price).toLocaleString('ar-EG')} ج.م</div>
+        <p>${a.governorate || ''} · ${a.category || ''} · مدة الإعلان: ${a.duration_days || 7} أيام</p>
+        <p>${a.description || ''}</p>
+        ${canDel ? `<button class="btn btn-d" onclick="deleteAd('${a.id}')">حذف الإعلان</button>` : ''}
+        <button class="btn" onclick="closeModals()">إغلاق</button>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    };
+
+    window.deleteAd = async (id) => {
+      if (configured) {
+        const { error } = await supabase.from('ads').delete().eq('id', id).eq('owner_id', deviceId);
+        if (error) return alert(error.message);
+        closeModals();
+        await fetchAds();
+      } else {
+        ads = ads.filter(x => String(x.id) !== String(id));
+        localStorage.setItem('sm_fallback_ads', JSON.stringify(ads));
+        closeModals(); render();
+      }
+    };
+
+    window.closeModals = () => document.querySelectorAll('.modal').forEach(m => m.classList.remove('open'));
+    document.getElementById('openAdd').onclick = () => document.getElementById('addModal').classList.add('open');
+    document.querySelectorAll('.nav button[data-tab]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.nav button[data-tab]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); tab = b.dataset.tab; render();
+    });
+    document.getElementById('cats').onclick = (e) => {
+      const btn = e.target.closest('.chip'); if (!btn) return;
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active'); cat = btn.dataset.c; render();
+    };
+    ['q','sortSel','govSel'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    document.getElementById('searchBtn').onclick = render;
+
+    if (configured) {
+      supabase.channel('ads-live').on('postgres_changes', { event: '*', schema: 'public', table: 'ads' }, fetchAds).subscribe();
+    }
+    fetchAds();
+  </script>
+</body>
+</html>
