@@ -3,362 +3,531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سوق مصر</title><link rel="manifest" href="./manifest.json">
-  
+  <title>سوق مصر - بيع واشتري في مصر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { font-family: Tahoma, Arial, sans-serif; margin: 0; background: #f2f4f5; color: #002f34; padding-bottom: 72px; }
-    header { background: #002f34; color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 20; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .logo { font-size: 20px; font-weight: bold; }
-    .logo span { color: #23e5db; }
-    .search-box { width: 100%; padding: 10px 12px; border-radius: 8px; border: 0; font-size: 14px; outline: none; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: #fff; border-bottom: 1px solid #e5e7eb; }
-    .cat-btn { flex: 0 0 auto; padding: 7px 14px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; color: #002f34; font-size: 13px; cursor: pointer; }
-    .cat-btn.active { background: #002f34; color: #fff; border-color: #002f34; }
-    .container { max-width: 960px; margin: 12px auto; padding: 0 10px; }
-    .section-title { font-size: 16px; font-weight: bold; margin: 8px 4px 10px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; cursor: pointer; }
-    .card img { width: 100%; height: 135px; object-fit: cover; background: #e2e8f0; }
-    .card-body { padding: 8px 10px; }
-    .card-price { font-size: 15px; font-weight: bold; color: #002f34; margin-bottom: 4px; }
-    .card-title { font-size: 13px; color: #334155; margin: 0 0 6px; height: 34px; overflow: hidden; }
-    .card-meta { font-size: 11px; color: #64748b; }
-    .page { display: none; }
-    .page.active { display: block; }
-    .form-card { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; }
-    .field input, .field textarea, .field select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
-    .upload-box { display: block; border: 2px dashed #94a3b8; border-radius: 10px; padding: 14px; text-align: center; background: #f8fafc; cursor: pointer; }
-    .preview-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; margin-top: 10px; display: none; border: 1px solid #cbd5e1; }
-    .btn-primary { width: 100%; padding: 12px; background: #002f34; color: #fff; border: 0; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    .btn-green { width: 100%; padding: 12px; background: #0f766e; color: #fff; border: 0; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; display: block; text-align: center; text-decoration: none; }
-    .btn-outline { width: 100%; padding: 10px; background: #fff; color: #002f34; border: 1px solid #002f34; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 8px; }
-    .detail-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
-    .detail-card img { width: 100%; max-height: 280px; object-fit: cover; background: #e2e8f0; }
-    .detail-body { padding: 14px; }
-    .detail-price { font-size: 22px; font-weight: bold; color: #002f34; margin-bottom: 6px; }
-    .seller-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin: 10px 0; font-size: 13px; }
-    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #cbd5e1; display: flex; justify-content: space-around; align-items: center; height: 60px; z-index: 30; }
-    .nav-item { background: none; border: 0; color: #475569; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-item.active { color: #002f34; font-weight: bold; }
-    .sell-btn { background: #23e5db; color: #002f34; border: 4px solid #002f34; width: 52px; height: 52px; border-radius: 50%; font-size: 24px; font-weight: bold; margin-top: -18px; cursor: pointer; }
-    .msg { grid-column: 1 / -1; background: #fff; padding: 20px; border-radius: 10px; text-align: center; color: #475569; border: 1px solid #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: #f3f6f5; color: #1a2e2b; padding-bottom: 95px; }
+
+    /* الهيدر */
+    header {
+      background: #003e39;
+      color: #fff;
+      padding: 14px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .logo { font-size: 24px; font-weight: 800; }
+    .logo span { color: #00d1b2; }
+    .user-greet {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .search-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* التصنيفات */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px;
+      background: #fff;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      border: 1px solid #d0d7d6;
+      background: #fff;
+      color: #1a2e2b;
+      padding: 6px 18px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: #003e39;
+      color: #fff;
+      border-color: #003e39;
+    }
+
+    .container { padding: 12px 14px; }
+
+    /* الإعلان المثبت المدفوع */
+    .pinned-ad {
+      background: #fff;
+      border: 2.5px solid #f4c400;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(244, 196, 0, 0.2);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .pinned-content { flex: 1; }
+    .pinned-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge-pin {
+      background: #f4c400;
+      color: #1a1a1a;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-verified {
+      color: #1da1f2;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .badge-paid {
+      background: #d91c1c;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .pinned-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #003e39;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .pinned-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-delete-pin {
+      background: #003e39;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pinned-img {
+      width: 95px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .time-text { font-size: 12px; color: #555; font-weight: 600; }
+
+    /* عنوان القسم */
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #003e39;
+      margin-bottom: 12px;
+    }
+
+    /* شبكة الإعلانات */
+    .ads-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ad-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8e7;
+      display: flex;
+      flex-direction: column;
+    }
+    .ad-img-wrap {
+      position: relative;
+      height: 145px;
+      background: #eaeaea;
+    }
+    .ad-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      padding: 5px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+    }
+    .btn-delete-card {
+      background: #d91c1c;
+      color: #fff;
+      border: none;
+      padding: 3px 7px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ad-info { padding: 10px; }
+    .ad-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: #003e39;
+      margin-bottom: 2px;
+    }
+    .ad-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 6px;
+    }
+    .ad-meta { font-size: 11px; color: #666; }
+
+    /* الشريط السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 68px;
+      z-index: 200;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #003e39;
+      cursor: pointer;
+    }
+    .add-fab {
+      background: #003e39;
+      color: #fff;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: -28px;
+      border: 4px solid #f3f6f5;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 62, 57, 0.35);
+    }
+    .add-fab span { font-size: 24px; line-height: 1; }
+
+    /* نافذة إضافة إعلان */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal-box h3 { margin-bottom: 12px; color: #003e39; }
+    .modal-box input, .modal-box select {
+      width: 100%;
+      padding: 9px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .modal-actions { display: flex; gap: 8px; }
+    .btn-save { flex: 1; background: #003e39; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-cancel { background: #eee; color: #333; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="top-bar">
+    <div class="header-top">
       <div class="logo">سوق <span>مصر</span></div>
-      <div style="font-size:12px;color:#cbd5e1;">بيع واشتري في مصر</div>
+      <div class="user-greet" onclick="toggleAdmin()">
+        <span>👤</span> مرحباً بك يا عبد الرحمن
+      </div>
     </div>
-    <input id="searchInput" class="search-box" type="text" placeholder="ابحث عن موبايل، عربية، شقة..." />
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن موبايل، عربية، شقة..." oninput="renderAds()">
+    </div>
   </header>
 
-  <section id="page-home" class="page active">
-    <div class="cats" id="catsBar">
-      <button class="cat-btn active" data-cat="الكل">الكل</button>
-      <button class="cat-btn" data-cat="موبايلات">موبايلات</button>
-      <button class="cat-btn" data-cat="إلكترونيات">إلكترونيات</button>
-      <button class="cat-btn" data-cat="سيارات">سيارات</button>
-      <button class="cat-btn" data-cat="ملابس">ملابس</button>
-      <button class="cat-btn" data-cat="أثاث">أثاث</button>
-      <button class="cat-btn" data-cat="أخرى">أخرى</button>
-    </div>
-    <div class="container">
-      <div class="section-title">أحدث الإعلانات</div>
-      <div id="adsGrid" class="grid">
-        <div class="msg">جاري تحميل الإعلانات...</div>
-      </div>
-    </div>
-  </section>
+  <div class="categories">
+    <button class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+    <button class="cat-btn" onclick="setCategory('موبايلات', this)">موبايلات</button>
+    <button class="cat-btn" onclick="setCategory('إلكترونيات', this)">إلكترونيات</button>
+    <button class="cat-btn" onclick="setCategory('سيارات', this)">سيارات</button>
+    <button class="cat-btn" onclick="setCategory('ملابس', this)">ملابس</button>
+  </div>
 
-  <section id="page-detail" class="page">
-    <div class="container">
-      <button class="btn-outline" id="backHomeBtn" style="margin-bottom:10px;width:auto;padding:6px 14px;">← رجوع</button>
-      <div id="detailBox" class="detail-card"></div>
-    </div>
-  </section>
+  <div class="container">
+    <!-- مكان الإعلان المثبت المدفوع -->
+    <div id="pinnedContainer"></div>
 
-  <section id="page-sell" class="page">
-    <div class="container">
-      <div class="form-card">
-        <h2 style="margin:0 0 14px;font-size:18px;">+ انشر إعلانك مجاناً</h2>
-        <div class="field">
-          <label>صورة المنتج</label>
-          <label class="upload-box" for="adFile">📷 اضغط لاختيار صورة من المعرض</label>
-          <input id="adFile" type="file" accept="image/*" style="display:none;" />
-          <img id="adPreview" class="preview-img" alt="معاينة" />
-        </div>
-        <div class="field"><label>عنوان الإعلان *</label><input id="adTitle" type="text" placeholder="مثال: آيفون 13 برو" /></div>
-        <div class="field"><label>السعر (بالجنيه) *</label><input id="adPrice" type="number" placeholder="مثال: 25000" /></div>
-        <div class="field">
-          <label>القسم</label>
-          <select id="adCategory">
-            <option value="موبايلات">موبايلات</option>
-            <option value="إلكترونيات">إلكترونيات</option>
-            <option value="سيارات">سيارات</option>
-            <option value="ملابس">ملابس</option>
-            <option value="أثاث">أثاث</option>
-            <option value="أخرى">أخرى</option>
-          </select>
-        </div>
-        <div class="field"><label>المدينة</label><input id="adCity" type="text" placeholder="حدائق أكتوبر، الجيزة" /></div>
-        <div class="field"><label>الوصف</label><textarea id="adDesc" rows="3" placeholder="اكتب التفاصيل..."></textarea></div>
-        <div class="field"><label>اسم البائع *</label><input id="sellerName" type="text" placeholder="اكتب اسمك" /></div>
-        <div class="field"><label>رقم الموبايل *</label><input id="sellerPhone" type="tel" placeholder="01xxxxxxxxx" /></div>
-        <button id="publishBtn" class="btn-primary">نشر الإعلان الآن</button>
-      </div>
-    </div>
-  </section>
+    <div class="section-title">أحدث الإعلانات</div>
+    <div class="ads-grid" id="adsGrid"></div>
+  </div>
 
-  <section id="page-saved" class="page">
-    <div class="container">
-      <div class="section-title">إعلاناتي</div>
-      <div id="savedGrid" class="grid"><div class="msg">مفيش إعلانات محفوظة لسه.</div></div>
-    </div>
-  </section>
-
+  <!-- الشريط السفلي -->
   <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home">🏠<span>الرئيسية</span></button>
-    <button class="sell-btn" id="nav-sell">+</button>
-    <button class="nav-item" id="nav-saved">❤️<span>إعلاناتي</span></button>
+    <div class="nav-item" onclick="setCategory('الكل', document.querySelector('.cat-btn'))">🏠<br>الرئيسية</div>
+    <div class="add-fab" onclick="openModal()"><span>+</span>إضافة إعلان</div>
+    <div class="nav-item" onclick="alert('قسم إعلاناتي')">❤️<br>إعلاناتي</div>
   </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- نافذة إضافة إعلان -->
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <h3>إضافة إعلان جديد</h3>
+      <input type="text" id="newTitle" placeholder="اسم المنتج (مثال: ايفون 15 برو)">
+      <input type="number" id="newPrice" placeholder="السعر بالجنيه">
+      <select id="newCat">
+        <option value="موبايلات">موبايلات</option>
+        <option value="إلكترونيات">إلكترونيات</option>
+        <option value="سيارات">سيارات</option>
+        <option value="ملابس">ملابس</option>
+      </select>
+      <input type="text" id="newLoc" value="حدائق أكتوبر" placeholder="المنطقة">
+      <input type="text" id="newImg" placeholder="رابط الصورة (اختياري)">
+      <label style="font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:12px;">
+        <input type="checkbox" id="isPinnedCheck" style="width:auto; margin:0;">
+        تثبيت كإعلان مدفوع موثق (للأدمن فقط)
+      </label>
+      <div class="modal-actions">
+        <button class="btn-save" onclick="addAd()">نشر الإعلان</button>
+        <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    (function () {
-      var SUPABASE_URL = "https://vmicpxhdsajgpezlpejv.supabase.co";
-      var SUPABASE_KEY = "sb_publishable_DJEXlSezYtAbNrWzjO249Q_9dfHENq8";
-      var sb = null;
-      var allAds = [];
-      var currentCategory = "الكل";
-      var myAdsIds = [];
-      var selectedFile = null;
+    let currentCategory = 'الكل';
+    const isAdmin = true; // وضع الأدمن (في النسخة الحقيقية يربط بتسجيل دخول Firebase)
 
-      try { myAdsIds = JSON.parse(localStorage.getItem("souq_my_ads") || "[]"); } catch (e) {}
+    // بيانات مبدئية بنفس شكل الصورة
+    let ads = JSON.parse(localStorage.getItem('souqMasrAds')) || [
+      {
+        id: 1,
+        title: 'أحدث الموبايلات بأفضل الأسعار',
+        price: '',
+        cat: 'موبايلات',
+        loc: 'حدائق أكتوبر',
+        img: 'https://via.placeholder.com/200x220/e2e8f0/1e293b?text=iPhone',
+        pinned: true,
+        createdAt: Date.now() - (2 * 60 * 60 * 1000) // منذ ساعتين
+      },
+      {
+        id: 2,
+        title: 'سامسونج جالاكسي',
+        price: '1000',
+        cat: 'موبايلات',
+        loc: 'حدائق أكتوبر',
+        img: 'https://via.placeholder.com/200x160/f1f5f9/334155?text=Samsung',
+        pinned: false,
+        createdAt: Date.now() - (2 * 24 * 60 * 60 * 1000) // منذ يومين
+      },
+      {
+        id: 3,
+        title: 'ايفون 18 برو ماكس',
+        price: '100000',
+        cat: 'موبايلات',
+        loc: 'حدائق أكتوبر',
+        img: 'https://via.placeholder.com/200x160/e2e8f0/334155?text=iPhone+18',
+        pinned: false,
+        createdAt: Date.now() - (3 * 24 * 60 * 60 * 1000) // منذ 3 أيام
+      }
+    ];
 
-      function esc(text) {
-        return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function timeAgo(timestamp) {
+      const diff = Math.floor((Date.now() - timestamp) / 1000);
+      if (diff < 60) return 'نُشر الآن';
+      const mins = Math.floor(diff / 60);
+      if (mins < 60) return `نُشر منذ ${mins} دقيقة`;
+      const hours = Math.floor(mins / 60);
+      if (hours === 1) return 'نُشر منذ ساعة';
+      if (hours === 2) return 'نُشر منذ ساعتين';
+      if (hours < 24) return `نُشر منذ ${hours} ساعات`;
+      const days = Math.floor(hours / 24);
+      if (days === 1) return 'نُشر منذ يوم';
+      if (days === 2) return 'نُشر منذ يومين';
+      return `نُشر منذ ${days} أيام`;
+    }
+
+    function saveAds() {
+      localStorage.setItem('souqMasrAds', JSON.stringify(ads));
+    }
+
+    function deleteAd(id) {
+      if (confirm('متأكد إنك عايز تمسح الإعلان ده؟')) {
+        ads = ads.filter(ad => ad.id !== id);
+        saveAds();
+        renderAds();
+      }
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAds();
+    }
+
+    function renderAds() {
+      const search = document.getElementById('searchInput').value.trim();
+      const pinnedContainer = document.getElementById('pinnedContainer');
+      const grid = document.getElementById('adsGrid');
+
+      // عرض الإعلان المثبت
+      const pinned = ads.find(ad => ad.pinned);
+      if (pinned) {
+        pinnedContainer.innerHTML = `
+          <div class="pinned-ad">
+            <div class="pinned-content">
+              <div class="pinned-badges">
+                <span class="badge-pin">👑 مثبت</span>
+                <span class="badge-verified" title="موثق">✔</span>
+                <span class="badge-paid">مدفوع الإعلان</span>
+              </div>
+              <div class="pinned-title">${pinned.title}</div>
+              <div class="pinned-footer">
+                ${isAdmin ? `<button class="btn-delete-pin" onclick="deleteAd(${pinned.id})">🗑 حذف الإعلان</button>` : ''}
+                <span class="time-text">🕒 ${timeAgo(pinned.createdAt)}</span>
+              </div>
+            </div>
+            <img class="pinned-img" src="${pinned.img}" alt="${pinned.title}">
+          </div>
+        `;
+      } else {
+        pinnedContainer.innerHTML = '';
       }
 
-      function showPage(name) {
-        var pages = document.querySelectorAll(".page");
-        for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
-        document.getElementById("page-" + name).classList.add("active");
+      // عرض باقي الإعلانات
+      const filtered = ads.filter(ad => {
+        if (ad.pinned) return false;
+        const matchCat = currentCategory === 'الكل' || ad.cat === currentCategory;
+        const matchSearch = ad.title.includes(search) || ad.loc.includes(search);
+        return matchCat && matchSearch;
+      });
 
-        var navs = document.querySelectorAll(".nav-item");
-        for (var j = 0; j < navs.length; j++) navs[j].classList.remove("active");
-        var nb = document.getElementById("nav-" + name);
-        if (nb && nb.classList.contains("nav-item")) nb.classList.add("active");
+      grid.innerHTML = filtered.map(ad => `
+        <div class="ad-card">
+          <div class="ad-img-wrap">
+            <img src="${ad.img}" alt="${ad.title}">
+            <div class="img-overlay">
+              <span>🕒 ${timeAgo(ad.createdAt)}</span>
+              ${isAdmin ? `<button class="btn-delete-card" onclick="deleteAd(${ad.id})">🗑 حذف الإعلان</button>` : ''}
+            </div>
+          </div>
+          <div class="ad-info">
+            <div class="ad-price">${ad.price} ج.م</div>
+            <div class="ad-title">${ad.title}</div>
+            <div class="ad-meta">${ad.loc} • ${ad.cat}</div>
+          </div>
+        </div>
+      `).join('');
+    }
 
-        if (name === "saved") renderSaved();
-        window.scrollTo(0, 0);
-      }
+    function openModal() { document.getElementById('addModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('addModal').style.display = 'none'; }
 
-      function renderAds() {
-        var grid = document.getElementById("adsGrid");
-        var q = document.getElementById("searchInput").value.trim().toLowerCase();
-        var filtered = allAds.filter(function (ad) {
-          var matchCat = currentCategory === "الكل" || (ad.category || "أخرى") === currentCategory;
-          var matchQ = !q ||
-            (ad.title || "").toLowerCase().indexOf(q) > -1 ||
-            (ad.description || "").toLowerCase().indexOf(q) > -1 ||
-            (ad.city || "").toLowerCase().indexOf(q) > -1;
-          return matchCat && matchQ;
-        });
+    function addAd() {
+      const title = document.getElementById('newTitle').value.trim();
+      const price = document.getElementById('newPrice').value.trim();
+      const cat = document.getElementById('newCat').value;
+      const loc = document.getElementById('newLoc').value.trim() || 'حدائق أكتوبر';
+      const img = document.getElementById('newImg').value.trim() || 'https://via.placeholder.com/200x160/e2e8f0/334155?text=Souq+Masr';
+      const pinned = document.getElementById('isPinnedCheck').checked;
 
-        if (filtered.length === 0) {
-          grid.innerHTML = '<div class="msg">مفيش إعلانات حالياً. دوس <b>+</b> وانشر أول إعلان!</div>';
-          return;
-        }
+      if (!title) return alert('اكتب اسم المنتج الأول');
 
-        grid.innerHTML = filtered.map(function (ad) {
-          var img = esc(ad.image_url || "https://via.placeholder.com/300x200?text=Souq+Masr");
-          return '<div class="card" data-id="' + ad.id + '">' +
-            '<img src="' + img + '" />' +
-            '<div class="card-body">' +
-              '<div class="card-price">' + (Number(ad.price) || 0) + ' ج.م</div>' +
-              '<div class="card-title">' + esc(ad.title) + '</div>' +
-              '<div class="card-meta">' + esc(ad.city || "مصر") + ' • ' + esc(ad.category || "عام") + '</div>' +
-            '</div></div>';
-        }).join("");
+      if (pinned) ads.forEach(a => a.pinned = false); // إعلان مثبت واحد فقط
 
-        var cards = grid.querySelectorAll(".card");
-        for (var i = 0; i < cards.length; i++) {
-          cards[i].onclick = function () { openDetail(Number(this.getAttribute("data-id"))); };
-        }
-      }
+      ads.unshift({
+        id: Date.now(),
+        title,
+        price: price || 'اتصال',
+        cat,
+        loc,
+        img,
+        pinned,
+        createdAt: Date.now()
+      });
 
-      function openDetail(id) {
-        var ad = allAds.find(function (x) { return x.id === id; });
-        if (!ad) return;
-        var img = esc(ad.image_url || "https://via.placeholder.com/500x300?text=Souq+Masr");
-        var phone = (ad.seller_phone || "").replace(/\D/g, "");
-        var wa = phone ? '<a class="btn-green" href="https://wa.me/2' + phone + '" target="_blank">تواصل واتساب</a>' : "";
+      saveAds();
+      renderAds();
+      closeModal();
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newPrice').value = '';
+      document.getElementById('newImg').value = '';
+      document.getElementById('isPinnedCheck').checked = false;
+    }
 
-        document.getElementById("detailBox").innerHTML =
-          '<img src="' + img + '" />' +
-          '<div class="detail-body">' +
-            '<div class="detail-price">' + (Number(ad.price) || 0) + ' جنيه</div>' +
-            '<h2 style="margin:0 0 8px;">' + esc(ad.title) + '</h2>' +
-            '<div class="card-meta">' + esc(ad.category || "عام") + ' • ' + esc(ad.city || "مصر") + '</div>' +
-            '<p style="font-size:14px;line-height:1.6;">' + esc(ad.description || "بدون وصف") + '</p>' +
-            '<div class="seller-box"><strong>البائع:</strong> ' + esc(ad.seller_name || "-") + '<br/><strong>الموبايل:</strong> ' + esc(ad.seller_phone || "-") + '</div>' +
-            wa +
-            '<button class="btn-outline" id="saveAdBtn">❤️ حفظ في إعلاناتي</button>' +
-          '</div>';
+    function toggleAdmin() {
+      alert('أنت الآن في وضع الأدمن (تقدر تثبت وتمسح أي إعلان).');
+    }
 
-        document.getElementById("saveAdBtn").onclick = function () {
-          if (myAdsIds.indexOf(ad.id) === -1) {
-            myAdsIds.push(ad.id);
-            localStorage.setItem("souq_my_ads", JSON.stringify(myAdsIds));
-          }
-          alert("تم الحفظ!");
-        };
-        showPage("detail");
-      }
-
-      function renderSaved() {
-        var grid = document.getElementById("savedGrid");
-        var saved = allAds.filter(function (ad) { return myAdsIds.indexOf(ad.id) > -1; });
-        if (saved.length === 0) {
-          grid.innerHTML = '<div class="msg">مفيش إعلانات محفوظة لسه.</div>';
-          return;
-        }
-        grid.innerHTML = saved.map(function (ad) {
-          return '<div class="card" data-id="' + ad.id + '">' +
-            '<img src="' + esc(ad.image_url || "https://via.placeholder.com/300x200?text=Souq+Masr") + '" />' +
-            '<div class="card-body"><div class="card-price">' + (Number(ad.price) || 0) + ' ج.م</div><div class="card-title">' + esc(ad.title) + '</div></div></div>';
-        }).join("");
-        var cards = grid.querySelectorAll(".card");
-        for (var i = 0; i < cards.length; i++) {
-          cards[i].onclick = function () { openDetail(Number(this.getAttribute("data-id"))); };
-        }
-      }
-
-      function compressImage(file) {
-        return new Promise(function (resolve, reject) {
-          var reader = new FileReader();
-          reader.onload = function () {
-            var img = new Image();
-            img.onload = function () {
-              var scale = Math.min(1, 900 / img.width);
-              var c = document.createElement("canvas");
-              c.width = Math.round(img.width * scale);
-              c.height = Math.round(img.height * scale);
-              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-              c.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error("فشل الضغط")); }, "image/jpeg", 0.78);
-            };
-            img.onerror = reject;
-            img.src = reader.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      async function loadAds() {
-        var grid = document.getElementById("adsGrid");
-        if (!sb) {
-          grid.innerHTML = '<div class="msg">مكتبة Supabase محملتش. اتأكد من النت واعمل ريفرش.</div>';
-          return;
-        }
-        try {
-          var res = await sb.from("products").select("*").order("id", { ascending: false });
-          if (res.error) throw res.error;
-          allAds = res.data || [];
-          renderAds();
-        } catch (err) {
-          grid.innerHTML = '<div class="msg">حصل خطأ: ' + esc(err.message || err) + '</div>';
-        }
-      }
-
-      // ربط الأزرار بدون onclick في HTML
-      document.getElementById("nav-home").onclick = function () { showPage("home"); };
-      document.getElementById("nav-sell").onclick = function () { showPage("sell"); };
-      document.getElementById("nav-saved").onclick = function () { showPage("saved"); };
-      document.getElementById("backHomeBtn").onclick = function () { showPage("home"); };
-      document.getElementById("searchInput").oninput = renderAds;
-
-      var catBtns = document.querySelectorAll(".cat-btn");
-      for (var i = 0; i < catBtns.length; i++) {
-        catBtns[i].onclick = function () {
-          currentCategory = this.getAttribute("data-cat");
-          for (var j = 0; j < catBtns.length; j++) catBtns[j].classList.remove("active");
-          this.classList.add("active");
-          renderAds();
-        };
-      }
-
-      document.getElementById("adFile").onchange = function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        selectedFile = file;
-        var prev = document.getElementById("adPreview");
-        prev.src = URL.createObjectURL(file);
-        prev.style.display = "block";
-      };
-
-      document.getElementById("publishBtn").onclick = async function () {
-        if (!sb) { alert("اتأكد من النت الأول"); return; }
-        var title = document.getElementById("adTitle").value.trim();
-        var price = Number(document.getElementById("adPrice").value || 0);
-        var category = document.getElementById("adCategory").value;
-        var city = document.getElementById("adCity").value.trim() || "مصر";
-        var description = document.getElementById("adDesc").value.trim();
-        var seller_name = document.getElementById("sellerName").value.trim();
-        var seller_phone = document.getElementById("sellerPhone").value.trim();
-
-        if (!title || !price || !seller_name || !seller_phone) {
-          alert("اكتب العنوان والسعر واسمك ورقم موبايلك");
-          return;
-        }
-
-        var btn = this;
-        btn.disabled = true;
-        btn.textContent = "جاري النشر...";
-        try {
-          var image_url = "";
-          if (selectedFile) {
-            var blob = await compressImage(selectedFile);
-            var fileName = "ad_" + Date.now() + ".jpg";
-            var up = await sb.storage.from("ads").upload(fileName, blob, { contentType: "image/jpeg" });
-            if (up.error) throw up.error;
-            image_url = sb.storage.from("ads").getPublicUrl(fileName).data.publicUrl;
-          }
-          var ins = await sb.from("products").insert([{ title: title, price: price, category: category, city: city, image_url: image_url, description: description, seller_name: seller_name, seller_phone: seller_phone }]).select();
-          if (ins.error) throw ins.error;
-          if (ins.data && ins.data[0]) {
-            myAdsIds.push(ins.data[0].id);
-            localStorage.setItem("souq_my_ads", JSON.stringify(myAdsIds));
-          }
-          alert("تم نشر الإعلان بنجاح!");
-          selectedFile = null;
-          document.getElementById("adPreview").style.display = "none";
-          await loadAds();
-          showPage("home");
-        } catch (err) {
-          alert("خطأ: " + (err.message || err));
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "نشر الإعلان الآن";
-        }
-      };
-
-      if (window.supabase && window.supabase.createClient) {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      }
-      loadAds();
-    })();
+    renderAds();
   </script>
-<script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js");
-  }
-</script>
 </body>
 </html>
