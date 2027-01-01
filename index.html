@@ -3,295 +3,492 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سوق مصر | بيع واشتري</title>
+  <title>سوق مصر | بيع واشتري بسهولة</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #121a30;
-      --surface-2: #192442;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #10b981;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
+      --green-dark: #0f5c3a;
+      --green: #167a4d;
+      --green-soft: #e7f5ee;
+      --amber: #f5a600;
+      --amber-dark: #dc9300;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger-bg: #163d2d;
+      --danger-text: #fde68a;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #1b284e 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      padding-bottom: 84px;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.85);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
+      color: #fff;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 8px 24px rgba(15, 92, 58, 0.18);
+    }
+    .hero-top {
+      max-width: 980px;
+      margin: 0 auto 14px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #ea580c);
-      display: grid;
-      place-items: center;
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
       font-weight: 900;
-      color: #0b1020;
-      font-size: 1.1rem;
-    }
-    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.3px; }
-    .brand small { display: block; color: var(--muted); font-size: 0.75rem; }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-add {
-      background: linear-gradient(135deg, var(--accent), #fbbf24);
-      color: #0b1020;
-    }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px; }
-
-    .status-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.4px;
+      opacity: 0.9;
+    }
+    .hero-slogan {
+      max-width: 980px;
+      margin: 0 auto 14px;
+    }
+    .hero-slogan h2 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 900; }
+    .hero-slogan p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+
+    .search-bar {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: transparent;
+    }
+    .search-btn {
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .search-btn:active { background: var(--amber-dark); }
+
+    .db-alert {
+      max-width: 980px;
+      margin: 12px auto 0;
+      background: rgba(10, 40, 27, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
       padding: 10px 14px;
       border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
     }
-    .status-bar.ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .status-bar.err { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .db-alert.show { display: flex; }
+    .db-alert.ok { background: rgba(255, 255, 255, 0.16); color: #ecfdf5; }
+    .db-alert.err { color: var(--danger-text); }
 
-    .filters {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
+    /* Filters & Categories */
+    .main { max-width: 980px; margin: 0 auto; padding: 14px 16px; }
+    .dropdown-row {
+      display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    @media (max-width: 640px) { .filters { grid-template-columns: 1fr; } }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--surface);
+    .pill-select {
+      background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
       outline: none;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
+    .cats-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      scrollbar-width: none;
     }
-
-    .card {
-      background: var(--surface);
+    .cats-strip::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      background: #fff;
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-pill.active {
+      background: var(--green-dark);
+      color: #fff;
+      border-color: var(--green-dark);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 0 12px;
+    }
+    .section-head h3 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+    .count-badge {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Ads Grid */
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .ad-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease;
     }
-    .card-img {
+    .ad-card:hover { transform: translateY(-2px); }
+    .ad-thumb-wrap { position: relative; }
+    .ad-thumb {
       width: 100%;
-      height: 190px;
+      height: 175px;
       object-fit: cover;
-      background: var(--surface-2);
+      background: #e2e8f0;
+      display: block;
     }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .price { color: var(--accent); font-weight: 900; font-size: 1.15rem; }
-    .chip {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #475569;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .fav-btn.active { color: #e11d48; }
+    .ad-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .ad-price { color: var(--green-dark); font-weight: 900; font-size: 1.08rem; }
+    .ad-title { font-weight: 800; font-size: 0.98rem; line-height: 1.35; }
+    .ad-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+    .ad-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .del-link {
+      background: none;
+      border: none;
+      color: #dc2626;
       font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
     }
-    .title { font-weight: 800; font-size: 1rem; line-height: 1.35; }
-    .desc { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
-    .meta { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; display: flex; flex-direction: column; gap: 4px; }
 
-    .modal-bg {
+    /* Add Ad Modal / Sheet */
+    .sheet-bg {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(2, 6, 23, 0.75);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 14px;
+      z-index: 60;
     }
-    .modal-bg.open { display: flex; }
-
-    .modal {
+    .sheet-bg.open { display: flex; }
+    .sheet {
       width: 100%;
-      max-width: 500px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
+      background: #fff;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px 24px;
     }
-    .modal h2 { margin: 0 0 12px; font-size: 1.15rem; }
-
-    .upload-box {
-      border: 2px dashed rgba(245, 158, 11, 0.45);
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+    .photo-drop {
+      border: 2px dashed var(--green);
+      background: var(--green-soft);
       border-radius: 16px;
       padding: 14px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.02);
       cursor: pointer;
       margin-bottom: 12px;
     }
-    .upload-box img {
+    .photo-drop img {
       width: 100%;
-      max-height: 210px;
+      max-height: 220px;
       object-fit: cover;
       border-radius: 12px;
       margin-top: 10px;
       display: none;
     }
-    .upload-box img.show { display: block; }
+    .photo-drop img.show { display: block; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+      border-color: var(--green);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .submit-ad {
+      width: 100%;
+      background: var(--green-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
 
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
-
-    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn span.ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active { color: var(--green-dark); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-badge">س</div>
+
+  <header class="hero">
+    <div class="hero-top">
       <div>
-        <h1>سوق مصر</h1>
-        <small>إعلانات فورية بالصور</small>
+        <h1 class="brand-title">سوق مصر 🇪🇬</h1>
+        <p class="brand-sub">SOUQ MASR · بيع واشتري بسهولة</p>
       </div>
     </div>
-    <button class="btn btn-add" id="openAdd">+ إضافة إعلان</button>
+
+    <div class="hero-slogan">
+      <h2>هتلاقي اللي بتدور عليه</h2>
+      <p>إعلانات ومنتجات من كل مكان في مصر</p>
+    </div>
+
+    <div class="search-bar">
+      <input id="searchInput" type="search" placeholder="بتدور على إيه؟ مثال: آيفون 13 أو كنبة" />
+      <button class="search-btn" id="searchBtn" type="button">بحث</button>
+    </div>
+
+    <div id="dbAlert" class="db-alert">
+      <span id="dbAlertIcon">✕</span>
+      <span id="dbAlertText">جاري الاتصال بقاعدة البيانات...</span>
+    </div>
   </header>
 
-  <main class="wrap">
-    <div id="statusBar" class="status-bar">جاري الاتصال بقاعدة البيانات...</div>
-
-    <section class="filters">
-      <input id="searchBox" type="search" placeholder="ابحث بالاسم أو المكان (مثلاً: آيفون، أكتوبر)..." />
-      <select id="catFilter">
-        <option value="">كل الأقسام</option>
-        <option value="موبايلات">موبايلات</option>
-        <option value="سيارات">سيارات</option>
-        <option value="عقارات">عقارات</option>
-        <option value="إلكترونيات">إلكترونيات</option>
-        <option value="أثاث">أثاث</option>
-        <option value="أخرى">أخرى</option>
+  <main class="main">
+    <div class="dropdown-row">
+      <select id="sortSelect" class="pill-select">
+        <option value="newest">الأحدث أولاً</option>
+        <option value="price_asc">الأقل سعراً</option>
+        <option value="price_desc">الأعلى سعراً</option>
       </select>
-    </section>
+      <select id="govSelect" class="pill-select">
+        <option value="">كل المحافظات</option>
+        <option value="الجيزة - 6 أكتوبر">الجيزة - 6 أكتوبر</option>
+        <option value="القاهرة">القاهرة</option>
+        <option value="الإسكندرية">الإسكندرية</option>
+        <option value="الدقهلية">الدقهلية</option>
+        <option value="الشرقية">الشرقية</option>
+        <option value="الغربية">الغربية</option>
+      </select>
+    </div>
 
-    <section id="adsGrid" class="grid"></section>
+    <div class="cats-strip" id="catsStrip">
+      <button class="cat-pill active" data-cat="">الكل</button>
+      <button class="cat-pill" data-cat="موبايلات">موبايلات</button>
+      <button class="cat-pill" data-cat="سيارات">سيارات</button>
+      <button class="cat-pill" data-cat="عقارات">عقارات</button>
+      <button class="cat-pill" data-cat="أثاث وديكور">أثاث وديكور</button>
+      <button class="cat-pill" data-cat="إلكترونيات">إلكترونيات</button>
+      <button class="cat-pill" data-cat="أخرى">أخرى</button>
+    </div>
+
+    <div class="section-head">
+      <h3 id="sectionTitle">أحدث الإعلانات</h3>
+      <span class="count-badge" id="adsCount">0 إعلان</span>
+    </div>
+
+    <div id="adsGrid" class="ads-grid"></div>
   </main>
 
-  <div class="modal-bg" id="modalBg">
-    <div class="modal">
-      <h2>نشر إعلان جديد</h2>
+  <!-- Add Ad Sheet -->
+  <div class="sheet-bg" id="addSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>إضافة إعلان جديد</h3>
+        <button class="cat-pill" id="closeSheet" type="button">إغلاق</button>
+      </div>
       <form id="adForm">
-        <label class="upload-box" for="photoInput">
-          <div><strong>اختر صورة الإعلان من جهازك</strong> (أي حجم - يتم ضغطها تلقائيًا)</div>
-          <small style="color: var(--muted)">اضغط هنا لفتح المعرض أو الكاميرا</small>
-          <img id="previewImg" alt="معاينة الصورة" />
+        <label class="photo-drop" for="photoFile">
+          <strong>ارفع صورة المنتج من جهازك</strong>
+          <div style="font-size:0.8rem;color:#475569;margin-top:3px;">أي حجم صورة — يتم ضغطها تلقائياً</div>
+          <img id="photoPreview" alt="معاينة" />
         </label>
-        <input id="photoInput" type="file" accept="image/*" hidden />
+        <input id="photoFile" type="file" accept="image/*" hidden />
 
-        <div class="field">
+        <div class="form-row">
           <label>اسم المنتج / العنوان</label>
-          <input id="titleInput" type="text" required placeholder="مثال: iPhone 15 Pro Max 256GB" />
+          <input id="fTitle" type="text" required placeholder="مثال: آيفون 13 برو 128 جيجا" />
         </div>
 
-        <div class="two-col">
-          <div class="field">
+        <div class="grid-2">
+          <div class="form-row">
             <label>السعر (جنيه)</label>
-            <input id="priceInput" type="number" required placeholder="مثال: 54000" />
+            <input id="fPrice" type="number" required placeholder="مثال: 28000" />
           </div>
-          <div class="field">
+          <div class="form-row">
             <label>القسم</label>
-            <select id="catInput">
+            <select id="fCat">
               <option value="موبايلات">موبايلات</option>
               <option value="سيارات">سيارات</option>
               <option value="عقارات">عقارات</option>
+              <option value="أثاث وديكور">أثاث وديكور</option>
               <option value="إلكترونيات">إلكترونيات</option>
-              <option value="أثاث">أثاث</option>
               <option value="أخرى">أخرى</option>
             </select>
           </div>
         </div>
 
-        <div class="two-col">
-          <div class="field">
-            <label>المكان (منين؟)</label>
-            <input id="placeInput" type="text" required placeholder="مثال: حدائق أكتوبر" />
+        <div class="grid-2">
+          <div class="form-row">
+            <label>المحافظة / المنطقة</label>
+            <input id="fLoc" type="text" required placeholder="مثال: حدائق أكتوبر" />
           </div>
-          <div class="field">
-            <label>رقم الهاتف / واتساب</label>
-            <input id="phoneInput" type="tel" placeholder="01xxxxxxxxx" />
+          <div class="form-row">
+            <label>رقم الهاتف</label>
+            <input id="fPhone" type="tel" placeholder="01xxxxxxxxx" />
           </div>
         </div>
 
-        <div class="field">
-          <label>تفاصيل إضافية</label>
-          <textarea id="descInput" rows="3" placeholder="الحالة، البطارية، المتعلقات، شروط البيع..."></textarea>
+        <div class="form-row">
+          <label>التفاصيل</label>
+          <textarea id="fDesc" rows="3" placeholder="الحالة، الضمان، الملحقات..."></textarea>
         </div>
 
-        <div class="actions">
-          <button type="button" class="btn btn-ghost" id="closeModal">إلغاء</button>
-          <button type="submit" class="btn btn-add" id="saveBtn">نشر الآن</button>
-        </div>
+        <button class="submit-ad" id="submitBtn" type="submit">نشر الإعلان</button>
       </form>
     </div>
   </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" type="button">
+      <span class="ico">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-tab="mine" type="button">
+      <span class="ico">📁</span>
+      <span>إعلاناتي</span>
+    </button>
+    <button class="nav-btn" data-tab="favs" type="button">
+      <span class="ico">🤍</span>
+      <span>المفضلة</span>
+    </button>
+    <button class="nav-btn" id="navAddBtn" type="button">
+      <span class="ico">+</span>
+      <span>إضافة</span>
+    </button>
+  </nav>
 
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -300,45 +497,60 @@
     const SUPABASE_KEY = 'sb_publishable_DJEXlSezYtAbNrWzjO249Q_9dfHENq8';
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const modalBg = document.getElementById('modalBg');
-    const photoInput = document.getElementById('photoInput');
-    const previewImg = document.getElementById('previewImg');
-    const adForm = document.getElementById('adForm');
-    const adsGrid = document.getElementById('adsGrid');
-    const statusBar = document.getElementById('statusBar');
-    const searchBox = document.getElementById('searchBox');
-    const catFilter = document.getElementById('catFilter');
+    const STORAGE_KEY_MY_ADS = 'souq_masr_my_ads_v1';
+    const STORAGE_KEY_FAVS = 'souq_masr_favs_v1';
 
     let ads = [];
-    let compressedPhotoDataUrl = null;
+    let selectedCat = '';
+    let activeTab = 'home';
+    let compressedPhoto = null;
 
-    document.getElementById('openAdd').onclick = () => modalBg.classList.add('open');
-    document.getElementById('closeModal').onclick = () => modalBg.classList.remove('open');
+    const myAdIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_MY_ADS) || '[]'));
+    const favIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_FAVS) || '[]'));
 
-    function setStatus(msg, cls = '') {
-      statusBar.textContent = msg;
-      statusBar.className = 'status-bar ' + cls;
+    const dbAlert = document.getElementById('dbAlert');
+    const dbAlertIcon = document.getElementById('dbAlertIcon');
+    const dbAlertText = document.getElementById('dbAlertText');
+    const adsGrid = document.getElementById('adsGrid');
+    const adsCount = document.getElementById('adsCount');
+    const sectionTitle = document.getElementById('sectionTitle');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const govSelect = document.getElementById('govSelect');
+    const addSheet = document.getElementById('addSheet');
+    const photoFile = document.getElementById('photoFile');
+    const photoPreview = document.getElementById('photoPreview');
+
+    function showAlert(type, msg) {
+      dbAlert.className = 'db-alert show ' + type;
+      dbAlertIcon.textContent = type === 'ok' ? '✓' : '✕';
+      dbAlertText.textContent = msg;
     }
 
-    function compressImage(file, maxSide = 900, quality = 0.72) {
+    function escapeHtml(s = '') {
+      return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function compressImage(file, maxDim = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
             let { width, height } = img;
-            if (width > height && width > maxSide) {
-              height = Math.round((height * maxSide) / width);
-              width = maxSide;
-            } else if (height >= width && height > maxSide) {
-              width = Math.round((width * maxSide) / height);
-              height = maxSide;
+            if (width > height && width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else if (height >= width && height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
             }
             const canvas = document.createElement('canvas');
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
@@ -349,108 +561,74 @@
       });
     }
 
-    photoInput.onchange = async () => {
-      const file = photoInput.files?.[0];
-      if (!file) return;
-      compressedPhotoDataUrl = await compressImage(file);
-      previewImg.src = compressedPhotoDataUrl;
-      previewImg.classList.add('show');
+    photoFile.onchange = async () => {
+      const f = photoFile.files?.[0];
+      if (!f) return;
+      compressedPhoto = await compressImage(f);
+      photoPreview.src = compressedPhoto;
+      photoPreview.classList.add('show');
     };
 
-    function escapeHtml(str = '') {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function saveSets() {
+      localStorage.setItem(STORAGE_KEY_MY_ADS, JSON.stringify([...myAdIds]));
+      localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify([...favIds]));
     }
 
-    function render() {
-      const q = searchBox.value.trim().toLowerCase();
-      const cat = catFilter.value;
+    function renderAds() {
+      const q = searchInput.value.trim().toLowerCase();
+      const gov = govSelect.value;
+      const sort = sortSelect.value;
 
-      const list = ads.filter(a => {
-        const okCat = !cat || a.category === cat;
-        const okQ = !q ||
-          (a.title || '').toLowerCase().includes(q) ||
-          (a.location || '').toLowerCase().includes(q) ||
-          (a.description || '').toLowerCase().includes(q);
-        return okCat && okQ;
+      let list = ads.filter(ad => {
+        if (activeTab === 'mine' && !myAdIds.has(String(ad.id))) return false;
+        if (activeTab === 'favs' && !favIds.has(String(ad.id))) return false;
+        if (selectedCat && ad.category !== selectedCat) return false;
+        if (gov && !(ad.location || '').includes(gov.split(' - ')[0])) return false;
+        if (q) {
+          const hay = `${ad.title || ''} ${ad.description || ''} ${ad.location || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
+      if (sort === 'price_asc') list.sort((a, b) => (a.price || 0) - (b.price || 0));
+      else if (sort === 'price_desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+
+      sectionTitle.textContent =
+        activeTab === 'mine' ? 'إعلاناتي' :
+        activeTab === 'favs' ? 'المفضلة' : 'أحدث الإعلانات';
+      adsCount.textContent = `${list.length} إعلان`;
+
       if (!list.length) {
-        adsGrid.innerHTML = '<p style="color: var(--muted)">مفيش إعلانات مطابقة دلوقتي.</p>';
+        adsGrid.innerHTML = '<p style="color:#64748b">لا توجد إعلانات مطابقة حالياً.</p>';
         return;
       }
 
-      adsGrid.innerHTML = list.map(a => `
-        <article class="card">
-          <img class="card-img" src="${a.image_url || 'https://placehold.co/600x400/192442/f59e0b?text=Souq+Masr'}" alt="${escapeHtml(a.title)}" />
-          <div class="card-body">
-            <div class="price-row">
-              <span class="price">${a.price ? Number(a.price).toLocaleString('ar-EG') + ' ج.م' : 'السعر حسب الاتفاق'}</span>
-              <span class="chip">${escapeHtml(a.category || 'عام')}</span>
+      adsGrid.innerHTML = list.map(ad => {
+        const isFav = favIds.has(String(ad.id));
+        const isMine = myAdIds.has(String(ad.id));
+        const img = ad.image_url || 'https://placehold.co/600x400/e7f5ee/0f5c3a?text=Souq+Masr';
+        return `
+          <article class="ad-card">
+            <div class="ad-thumb-wrap">
+              <img class="ad-thumb" src="${img}" alt="${escapeHtml(ad.title)}" />
+              <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${ad.id}" type="button" title="المفضلة">
+                ${isFav ? '♥' : '♡'}
+              </button>
             </div>
-            <div class="title">${escapeHtml(a.title || 'بدون عنوان')}</div>
-            ${a.description ? `<div class="desc">${escapeHtml(a.description)}</div>` : ''}
-            <div class="meta">
-              ${a.location ? `<span>📍 ${escapeHtml(a.location)}</span>` : ''}
-              ${a.phone ? `<span>📞 ${escapeHtml(a.phone)}</span>` : ''}
+            <div class="ad-body">
+              <div class="ad-price">${ad.price ? Number(ad.price).toLocaleString('ar-EG') + ' ج.م' : 'حسب الاتفاق'}</div>
+              <div class="ad-title">${escapeHtml(ad.title || 'بدون عنوان')}</div>
+              ${ad.description ? `<div class="ad-desc">${escapeHtml(ad.description)}</div>` : ''}
+              <div class="ad-meta">
+                <span>📍 ${escapeHtml(ad.location || 'مصر')}</span>
+                ${isMine ? `<button class="del-link" data-del="${ad.id}" type="button">حذف</button>` : `<span>${escapeHtml(ad.category || '')}</span>`}
+              </div>
             </div>
-          </div>
-        </article>
-      `).join('');
-    }
+          </article>
+        `;
+      }).join('');
 
-    async function loadAds() {
-      const { data, error } = await supabase
-        .from('ads')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        setStatus('خطأ في قاعدة البيانات: ' + error.message, 'err');
-        return;
-      }
-      ads = data || [];
-      setStatus(`متصل بقاعدة البيانات • ${ads.length} إعلان`, 'ok');
-      render();
-    }
-
-    adForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const saveBtn = document.getElementById('saveBtn');
-      saveBtn.disabled = true;
-      saveBtn.textContent = 'جاري النشر...';
-
-      const payload = {
-        title: document.getElementById('titleInput').value.trim(),
-        price: Number(document.getElementById('priceInput').value) || null,
-        category: document.getElementById('catInput').value,
-        location: document.getElementById('placeInput').value.trim(),
-        phone: document.getElementById('phoneInput').value.trim() || null,
-        description: document.getElementById('descInput').value.trim() || null,
-        image_url: compressedPhotoDataUrl
-      };
-
-      const { error } = await supabase.from('ads').insert([payload]);
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'نشر الآن';
-
-      if (error) {
-        alert('مشكلة أثناء النشر: ' + error.message);
-        return;
-      }
-
-      adForm.reset();
-      compressedPhotoDataUrl = null;
-      previewImg.src = '';
-      previewImg.classList.remove('show');
-      modalBg.classList.remove('open');
-      await loadAds();
-    };
-
-    searchBox.oninput = render;
-    catFilter.onchange = render;
-    loadAds();
-  </script>
-</body>
-</html>
+      adsGrid.querySelectorAll('[data-fav]').forEach(btn => {
+        btn.onclick = () => {
+          const id = String(b
