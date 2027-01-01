@@ -16,8 +16,6 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger-bg: #163d2d;
-      --danger-text: #fde68a;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -25,46 +23,55 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
     /* Hero Header */
     .hero {
       background: linear-gradient(160deg, var(--green) 0%, var(--green-dark) 100%);
       color: #fff;
-      padding: 18px 16px 22px;
+      padding: 16px 16px 20px;
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
       box-shadow: 0 8px 24px rgba(15, 92, 58, 0.18);
     }
     .hero-top {
       max-width: 980px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
     }
     .brand-title {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .brand-sub {
-      margin: 3px 0 0;
-      font-size: 0.78rem;
-      letter-spacing: 0.4px;
+      margin: 2px 0 0;
+      font-size: 0.76rem;
       opacity: 0.9;
+    }
+    .account-chip {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
     .hero-slogan {
       max-width: 980px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
-    .hero-slogan h2 { margin: 0 0 4px; font-size: 1.45rem; font-weight: 900; }
-    .hero-slogan p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+    .hero-slogan h2 { margin: 0 0 3px; font-size: 1.38rem; font-weight: 900; }
+    .hero-slogan p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
 
     .search-bar {
       max-width: 980px;
@@ -101,19 +108,18 @@
     .db-alert {
       max-width: 980px;
       margin: 12px auto 0;
-      background: rgba(10, 40, 27, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 40, 27, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 12px;
-      font-size: 0.86rem;
-      display: none;
+      font-size: 0.84rem;
+      display: flex;
       align-items: center;
       gap: 8px;
     }
-    .db-alert.show { display: flex; }
-    .db-alert.ok { background: rgba(255, 255, 255, 0.16); color: #ecfdf5; }
-    .db-alert.err { color: var(--danger-text); }
+    .db-alert.ok { background: rgba(255, 255, 255, 0.18); color: #ecfdf5; }
+    .db-alert.err { color: #fde68a; }
 
     /* Filters & Categories */
     .main { max-width: 980px; margin: 0 auto; padding: 14px 16px; }
@@ -134,14 +140,13 @@
       font-size: 0.9rem;
       cursor: pointer;
       outline: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
     .cats-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 6px 2px 14px;
+      padding: 4px 2px 14px;
       scrollbar-width: none;
     }
     .cats-strip::-webkit-scrollbar { display: none; }
@@ -153,9 +158,8 @@
       border-radius: 999px;
       padding: 9px 18px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .cat-pill.active {
       background: var(--green-dark);
@@ -169,7 +173,7 @@
       align-items: center;
       margin: 4px 0 12px;
     }
-    .section-head h3 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+    .section-head h3 { margin: 0; font-size: 1.2rem; font-weight: 900; }
     .count-badge {
       background: var(--green-soft);
       color: var(--green-dark);
@@ -193,9 +197,7 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      transition: transform 0.15s ease;
     }
-    .ad-card:hover { transform: translateY(-2px); }
     .ad-thumb-wrap { position: relative; }
     .ad-thumb {
       width: 100%;
@@ -212,7 +214,7 @@
       height: 34px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #475569;
       font-size: 1.05rem;
       cursor: pointer;
@@ -245,7 +247,7 @@
       font-size: 0.78rem;
     }
 
-    /* Add Ad Modal / Sheet */
+    /* Sheets / Modals */
     .sheet-bg {
       position: fixed;
       inset: 0;
@@ -282,6 +284,7 @@
       text-align: center;
       cursor: pointer;
       margin-bottom: 12px;
+      display: block;
     }
     .photo-drop img {
       width: 100%;
@@ -306,20 +309,60 @@
       border-color: var(--green);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .submit-ad {
+    .btn-full {
       width: 100%;
       background: var(--green-dark);
       color: #fff;
       border: none;
       border-radius: 12px;
       padding: 12px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
     }
+    .btn-outline {
+      width: 100%;
+      background: #fff;
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-danger {
+      width: 100%;
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .auth-msg {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .auth-msg.show { display: block; }
+    .auth-msg.ok { background: #dcfce7; color: #166534; }
+    .auth-msg.err { background: #fee2e2; color: #991b1b; }
 
-    /* Bottom Nav */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -328,8 +371,8 @@
       background: #fff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 10px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 10px;
       z-index: 40;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
     }
@@ -341,9 +384,10 @@
       align-items: center;
       gap: 3px;
       color: #64748b;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
+      padding: 2px;
     }
     .nav-btn span.ico { font-size: 1.2rem; line-height: 1; }
     .nav-btn.active { color: var(--green-dark); }
@@ -357,6 +401,7 @@
         <h1 class="brand-title">سوق مصر 🇪🇬</h1>
         <p class="brand-sub">SOUQ MASR · بيع واشتري بسهولة</p>
       </div>
+      <button class="account-chip" id="topAuthBtn" type="button">تسجيل الدخول</button>
     </div>
 
     <div class="hero-slogan">
@@ -370,7 +415,7 @@
     </div>
 
     <div id="dbAlert" class="db-alert">
-      <span id="dbAlertIcon">✕</span>
+      <span id="dbAlertIcon">⏳</span>
       <span id="dbAlertText">جاري الاتصال بقاعدة البيانات...</span>
     </div>
   </header>
@@ -384,7 +429,7 @@
       </select>
       <select id="govSelect" class="pill-select">
         <option value="">كل المحافظات</option>
-        <option value="الجيزة - 6 أكتوبر">الجيزة - 6 أكتوبر</option>
+        <option value="الجيزة">الجيزة - 6 أكتوبر</option>
         <option value="القاهرة">القاهرة</option>
         <option value="الإسكندرية">الإسكندرية</option>
         <option value="الدقهلية">الدقهلية</option>
@@ -394,13 +439,13 @@
     </div>
 
     <div class="cats-strip" id="catsStrip">
-      <button class="cat-pill active" data-cat="">الكل</button>
-      <button class="cat-pill" data-cat="موبايلات">موبايلات</button>
-      <button class="cat-pill" data-cat="سيارات">سيارات</button>
-      <button class="cat-pill" data-cat="عقارات">عقارات</button>
-      <button class="cat-pill" data-cat="أثاث وديكور">أثاث وديكور</button>
-      <button class="cat-pill" data-cat="إلكترونيات">إلكترونيات</button>
-      <button class="cat-pill" data-cat="أخرى">أخرى</button>
+      <button class="cat-pill active" data-cat="" type="button">الكل</button>
+      <button class="cat-pill" data-cat="موبايلات" type="button">موبايلات</button>
+      <button class="cat-pill" data-cat="سيارات" type="button">سيارات</button>
+      <button class="cat-pill" data-cat="عقارات" type="button">عقارات</button>
+      <button class="cat-pill" data-cat="أثاث وديكور" type="button">أثاث وديكور</button>
+      <button class="cat-pill" data-cat="إلكترونيات" type="button">إلكترونيات</button>
+      <button class="cat-pill" data-cat="أخرى" type="button">أخرى</button>
     </div>
 
     <div class="section-head">
@@ -416,7 +461,7 @@
     <div class="sheet">
       <div class="sheet-head">
         <h3>إضافة إعلان جديد</h3>
-        <button class="cat-pill" id="closeSheet" type="button">إغلاق</button>
+        <button class="cat-pill" id="closeAddSheet" type="button">إغلاق</button>
       </div>
       <form id="adForm">
         <label class="photo-drop" for="photoFile">
@@ -465,8 +510,48 @@
           <textarea id="fDesc" rows="3" placeholder="الحالة، الضمان، الملحقات..."></textarea>
         </div>
 
-        <button class="submit-ad" id="submitBtn" type="submit">نشر الإعلان</button>
+        <button class="btn-full" id="submitAdBtn" type="submit">نشر الإعلان</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Auth Sheet -->
+  <div class="sheet-bg" id="authSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>حسابي</h3>
+        <button class="cat-pill" id="closeAuthSheet" type="button">إغلاق</button>
+      </div>
+
+      <div id="authMsg" class="auth-msg"></div>
+
+      <!-- Logged Out View -->
+      <div id="authFormsWrap">
+        <div class="auth-tabs">
+          <button class="cat-pill active" id="tabLoginBtn" type="button">تسجيل الدخول</button>
+          <button class="cat-pill" id="tabSignupBtn" type="button">إنشاء حساب</button>
+        </div>
+
+        <form id="authForm">
+          <div class="form-row">
+            <label>البريد الإلكتروني</label>
+            <input id="authEmail" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-row">
+            <label>كلمة المرور</label>
+            <input id="authPassword" type="password" required minlength="6" placeholder="6 حروف أو أرقام على الأقل" />
+          </div>
+          <button class="btn-full" id="authSubmitBtn" type="submit">دخول</button>
+        </form>
+      </div>
+
+      <!-- Logged In View -->
+      <div id="authProfileWrap" style="display:none;">
+        <p style="margin:0 0 8px;font-weight:700;">أنت مسجل الدخول بحساب:</p>
+        <p id="userEmailText" style="margin:0 0 12px;color:var(--green-dark);font-weight:800;"></p>
+        <button class="btn-outline" id="goToMyAdsBtn" type="button">عرض إعلاناتي</button>
+        <button class="btn-danger" id="logoutBtn" type="button">تسجيل الخروج</button>
+      </div>
     </div>
   </div>
 
@@ -480,22 +565,34 @@
       <span class="ico">📁</span>
       <span>إعلاناتي</span>
     </button>
+    <button class="nav-btn" id="navAddBtn" type="button">
+      <span class="ico">➕</span>
+      <span>إضافة</span>
+    </button>
     <button class="nav-btn" data-tab="favs" type="button">
       <span class="ico">🤍</span>
       <span>المفضلة</span>
     </button>
-    <button class="nav-btn" id="navAddBtn" type="button">
-      <span class="ico">+</span>
-      <span>إضافة</span>
+    <button class="nav-btn" id="navAuthBtn" type="button">
+      <span class="ico">👤</span>
+      <span>حسابي</span>
     </button>
   </nav>
 
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
+  <!-- Supabase UMD (أكثر استقراراً على الموبايل من ES module) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
     const SUPABASE_URL = 'https://vmicpxhdsajgpezlpejv.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_DJEXlSezYtAbNrWzjO249Q_9dfHENq8';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let sb = null;
+    try {
+      if (window.supabase && window.supabase.createClient) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) {
+      console.error(e);
+    }
 
     const STORAGE_KEY_MY_ADS = 'souq_masr_my_ads_v1';
     const STORAGE_KEY_FAVS = 'souq_masr_favs_v1';
@@ -504,6 +601,8 @@
     let selectedCat = '';
     let activeTab = 'home';
     let compressedPhoto = null;
+    let authMode = 'login';
+    let currentUser = null;
 
     const myAdIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_MY_ADS) || '[]'));
     const favIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_FAVS) || '[]'));
@@ -518,117 +617,43 @@
     const sortSelect = document.getElementById('sortSelect');
     const govSelect = document.getElementById('govSelect');
     const addSheet = document.getElementById('addSheet');
+    const authSheet = document.getElementById('authSheet');
     const photoFile = document.getElementById('photoFile');
     const photoPreview = document.getElementById('photoPreview');
 
     function showAlert(type, msg) {
-      dbAlert.className = 'db-alert show ' + type;
+      dbAlert.className = 'db-alert ' + type;
       dbAlertIcon.textContent = type === 'ok' ? '✓' : '✕';
       dbAlertText.textContent = msg;
     }
 
-    function escapeHtml(s = '') {
-      return String(s).replace(/[&<>"']/g, c => ({
+    function showAuthMsg(type, msg) {
+      const el = document.getElementById('authMsg');
+      el.className = 'auth-msg show ' + type;
+      el.textContent = msg;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
-
-    function compressImage(file, maxDim = 900, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > height && width > maxDim) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else if (height >= width && height > maxDim) {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    photoFile.onchange = async () => {
-      const f = photoFile.files?.[0];
-      if (!f) return;
-      compressedPhoto = await compressImage(f);
-      photoPreview.src = compressedPhoto;
-      photoPreview.classList.add('show');
-    };
 
     function saveSets() {
       localStorage.setItem(STORAGE_KEY_MY_ADS, JSON.stringify([...myAdIds]));
       localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify([...favIds]));
     }
 
-    function renderAds() {
-      const q = searchInput.value.trim().toLowerCase();
-      const gov = govSelect.value;
-      const sort = sortSelect.value;
+    function updateAuthUI() {
+      const topBtn = document.getElementById('topAuthBtn');
+      const formsWrap = document.getElementById('authFormsWrap');
+      const profileWrap = document.getElementById('authProfileWrap');
+      const emailText = document.getElementById('userEmailText');
 
-      let list = ads.filter(ad => {
-        if (activeTab === 'mine' && !myAdIds.has(String(ad.id))) return false;
-        if (activeTab === 'favs' && !favIds.has(String(ad.id))) return false;
-        if (selectedCat && ad.category !== selectedCat) return false;
-        if (gov && !(ad.location || '').includes(gov.split(' - ')[0])) return false;
-        if (q) {
-          const hay = `${ad.title || ''} ${ad.description || ''} ${ad.location || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (sort === 'price_asc') list.sort((a, b) => (a.price || 0) - (b.price || 0));
-      else if (sort === 'price_desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
-
-      sectionTitle.textContent =
-        activeTab === 'mine' ? 'إعلاناتي' :
-        activeTab === 'favs' ? 'المفضلة' : 'أحدث الإعلانات';
-      adsCount.textContent = `${list.length} إعلان`;
-
-      if (!list.length) {
-        adsGrid.innerHTML = '<p style="color:#64748b">لا توجد إعلانات مطابقة حالياً.</p>';
-        return;
-      }
-
-      adsGrid.innerHTML = list.map(ad => {
-        const isFav = favIds.has(String(ad.id));
-        const isMine = myAdIds.has(String(ad.id));
-        const img = ad.image_url || 'https://placehold.co/600x400/e7f5ee/0f5c3a?text=Souq+Masr';
-        return `
-          <article class="ad-card">
-            <div class="ad-thumb-wrap">
-              <img class="ad-thumb" src="${img}" alt="${escapeHtml(ad.title)}" />
-              <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${ad.id}" type="button" title="المفضلة">
-                ${isFav ? '♥' : '♡'}
-              </button>
-            </div>
-            <div class="ad-body">
-              <div class="ad-price">${ad.price ? Number(ad.price).toLocaleString('ar-EG') + ' ج.م' : 'حسب الاتفاق'}</div>
-              <div class="ad-title">${escapeHtml(ad.title || 'بدون عنوان')}</div>
-              ${ad.description ? `<div class="ad-desc">${escapeHtml(ad.description)}</div>` : ''}
-              <div class="ad-meta">
-                <span>📍 ${escapeHtml(ad.location || 'مصر')}</span>
-                ${isMine ? `<button class="del-link" data-del="${ad.id}" type="button">حذف</button>` : `<span>${escapeHtml(ad.category || '')}</span>`}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      adsGrid.querySelectorAll('[data-fav]').forEach(btn => {
-        btn.onclick = () => {
-          const id = String(b
+      if (currentUser) {
+        topBtn.textContent = 'حسابي ✓';
+        formsWrap.style.display = 'none';
+        profileWrap.style.display = 'block';
+        emailText.textContent = currentUser.email || 'مستخدم مسجل';
+      } else {
+        topBtn.textContent = 'تسجيل ا
