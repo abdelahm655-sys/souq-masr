@@ -3,197 +3,291 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سوق مصر | بيع واشتري بسهولة</title>
+  <title>سوق مصر | بيع واشتري</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #192442;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #10b981;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.1);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1b284e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    header h1 { margin: 0; font-size: 1.3rem; }
-    .btn {
-      background: #fff;
-      color: var(--primary);
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .container { max-width: 1000px; margin: 0 auto; padding: 14px; }
-    .status {
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      background: #e2e8f0;
-    }
-    .status.ok { background: #dcfce7; color: #166534; }
-    .status.err { background: #fee2e2; color: #991b1b; }
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .controls input, .controls select {
-      flex: 1;
-      min-width: 140px;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      justify-content: space-between;
       gap: 12px;
     }
-    .card {
-      background: var(--card);
-      border-radius: 10px;
-      overflow: hidden;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #0b1020;
+      font-size: 1.1rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.3px; }
+    .brand small { display: block; color: var(--muted); font-size: 0.75rem; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-add {
+      background: linear-gradient(135deg, var(--accent), #fbbf24);
+      color: #0b1020;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .status-bar.ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .status-bar.err { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) { .filters { grid-template-columns: 1fr; } }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
     }
-    .card img {
+    .card-img {
       width: 100%;
-      height: 150px;
+      height: 190px;
       object-fit: cover;
-      background: #e2e8f0;
+      background: var(--surface-2);
     }
-    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-    .price { color: var(--primary); font-weight: 800; font-size: 1.05rem; }
-    .title { font-weight: 700; font-size: 0.95rem; }
-    .meta { color: var(--muted); font-size: 0.8rem; }
-    .modal-backdrop {
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--accent); font-weight: 900; font-size: 1.15rem; }
+    .chip {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .title { font-weight: 800; font-size: 1rem; line-height: 1.35; }
+    .desc { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+    .meta { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; display: flex; flex-direction: column; gap: 4px; }
+
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 20;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-bg.open { display: flex; }
+
     .modal {
-      background: #fff;
       width: 100%;
-      max-width: 450px;
-      border-radius: 12px;
-      padding: 16px;
-      max-height: 90vh;
+      max-width: 500px;
+      max-height: 92vh;
       overflow-y: auto;
-    }
-    .modal h2 { margin-top: 0; font-size: 1.1rem; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; font-weight: 600; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 9px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 20px;
+      padding: 18px;
     }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+    .modal h2 { margin: 0 0 12px; font-size: 1.15rem; }
+
+    .upload-box {
+      border: 2px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .upload-box img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+    .upload-box img.show { display: block; }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
   </style>
 </head>
 <body>
-
   <header>
-    <h1>سوق مصر</h1>
-    <button class="btn" id="openModalBtn">+ أضف إعلانك</button>
+    <div class="brand">
+      <div class="brand-badge">س</div>
+      <div>
+        <h1>سوق مصر</h1>
+        <small>إعلانات فورية بالصور</small>
+      </div>
+    </div>
+    <button class="btn btn-add" id="openAdd">+ إضافة إعلان</button>
   </header>
 
-  <div class="container">
-    <div id="status" class="status">جاري الاتصال بقاعدة البيانات...</div>
+  <main class="wrap">
+    <div id="statusBar" class="status-bar">جاري الاتصال بقاعدة البيانات...</div>
 
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="ابحث عن سيارة، موبايل، شقة..." />
-      <select id="categoryFilter">
+    <section class="filters">
+      <input id="searchBox" type="search" placeholder="ابحث بالاسم أو المكان (مثلاً: آيفون، أكتوبر)..." />
+      <select id="catFilter">
         <option value="">كل الأقسام</option>
+        <option value="موبايلات">موبايلات</option>
         <option value="سيارات">سيارات</option>
         <option value="عقارات">عقارات</option>
-        <option value="موبايلات">موبايلات وتابلت</option>
-        <option value="إلكترونيات">إلكترونيات وأجهزة</option>
-        <option value="أثاث">أثاث وديكور</option>
-        <option value="وظائف">وظائف</option>
+        <option value="إلكترونيات">إلكترونيات</option>
+        <option value="أثاث">أثاث</option>
         <option value="أخرى">أخرى</option>
       </select>
-    </div>
+    </section>
 
-    <div id="adsGrid" class="grid"></div>
-  </div>
+    <section id="adsGrid" class="grid"></section>
+  </main>
 
-  <!-- نافذة إضافة إعلان -->
-  <div class="modal-backdrop" id="adModal">
+  <div class="modal-bg" id="modalBg">
     <div class="modal">
-      <h2>إضافة إعلان جديد</h2>
+      <h2>نشر إعلان جديد</h2>
       <form id="adForm">
-        <div class="form-group">
-          <label>عنوان الإعلان</label>
-          <input type="text" id="adTitle" required placeholder="مثال: آيفون 13 بحالة ممتازة" />
+        <label class="upload-box" for="photoInput">
+          <div><strong>اختر صورة الإعلان من جهازك</strong> (أي حجم - يتم ضغطها تلقائيًا)</div>
+          <small style="color: var(--muted)">اضغط هنا لفتح المعرض أو الكاميرا</small>
+          <img id="previewImg" alt="معاينة الصورة" />
+        </label>
+        <input id="photoInput" type="file" accept="image/*" hidden />
+
+        <div class="field">
+          <label>اسم المنتج / العنوان</label>
+          <input id="titleInput" type="text" required placeholder="مثال: iPhone 15 Pro Max 256GB" />
         </div>
-        <div class="form-group">
-          <label>السعر (جنيه)</label>
-          <input type="number" id="adPrice" required placeholder="مثال: 25000" />
+
+        <div class="two-col">
+          <div class="field">
+            <label>السعر (جنيه)</label>
+            <input id="priceInput" type="number" required placeholder="مثال: 54000" />
+          </div>
+          <div class="field">
+            <label>القسم</label>
+            <select id="catInput">
+              <option value="موبايلات">موبايلات</option>
+              <option value="سيارات">سيارات</option>
+              <option value="عقارات">عقارات</option>
+              <option value="إلكترونيات">إلكترونيات</option>
+              <option value="أثاث">أثاث</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group">
-          <label>القسم</label>
-          <select id="adCategory" required>
-            <option value="سيارات">سيارات</option>
-            <option value="عقارات">عقارات</option>
-            <option value="موبايلات">موبايلات وتابلت</option>
-            <option value="إلكترونيات">إلكترونيات وأجهزة</option>
-            <option value="أثاث">أثاث وديكور</option>
-            <option value="وظائف">وظائف</option>
-            <option value="أخرى">أخرى</option>
-          </select>
+
+        <div class="two-col">
+          <div class="field">
+            <label>المكان (منين؟)</label>
+            <input id="placeInput" type="text" required placeholder="مثال: حدائق أكتوبر" />
+          </div>
+          <div class="field">
+            <label>رقم الهاتف / واتساب</label>
+            <input id="phoneInput" type="tel" placeholder="01xxxxxxxxx" />
+          </div>
         </div>
-        <div class="form-group">
-          <label>المدينة / المنطقة</label>
-          <input type="text" id="adLocation" placeholder="مثال: 6 أكتوبر" />
+
+        <div class="field">
+          <label>تفاصيل إضافية</label>
+          <textarea id="descInput" rows="3" placeholder="الحالة، البطارية، المتعلقات، شروط البيع..."></textarea>
         </div>
-        <div class="form-group">
-          <label>رقم التليفون / واتساب</label>
-          <input type="tel" id="adPhone" placeholder="مثال: 010xxxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label>رابط صورة (اختياري)</label>
-          <input type="url" id="adImage" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label>وصف الإعلان</label>
-          <textarea id="adDesc" rows="3" placeholder="اكتب تفاصيل المنتج..."></textarea>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn" id="closeModalBtn">إلغاء</button>
-          <button type="submit" class="btn btn-primary" id="submitAdBtn">نشر الإعلان</button>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="closeModal">إلغاء</button>
+          <button type="submit" class="btn btn-add" id="saveBtn">نشر الآن</button>
         </div>
       </form>
     </div>
@@ -206,57 +300,104 @@
     const SUPABASE_KEY = 'sb_publishable_DJEXlSezYtAbNrWzjO249Q_9dfHENq8';
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const statusEl = document.getElementById('status');
-    const adsGrid = document.getElementById('adsGrid');
-    const searchInput = document.getElementById('searchInput');
-    const categoryFilter = document.getElementById('categoryFilter');
-    const adModal = document.getElementById('adModal');
+    const modalBg = document.getElementById('modalBg');
+    const photoInput = document.getElementById('photoInput');
+    const previewImg = document.getElementById('previewImg');
     const adForm = document.getElementById('adForm');
+    const adsGrid = document.getElementById('adsGrid');
+    const statusBar = document.getElementById('statusBar');
+    const searchBox = document.getElementById('searchBox');
+    const catFilter = document.getElementById('catFilter');
 
-    let allAds = [];
+    let ads = [];
+    let compressedPhotoDataUrl = null;
 
-    document.getElementById('openModalBtn').onclick = () => adModal.classList.add('open');
-    document.getElementById('closeModalBtn').onclick = () => adModal.classList.remove('open');
+    document.getElementById('openAdd').onclick = () => modalBg.classList.add('open');
+    document.getElementById('closeModal').onclick = () => modalBg.classList.remove('open');
 
-    function setStatus(msg, type = '') {
-      statusEl.textContent = msg;
-      statusEl.className = 'status ' + type;
+    function setStatus(msg, cls = '') {
+      statusBar.textContent = msg;
+      statusBar.className = 'status-bar ' + cls;
     }
 
-    function renderAds() {
-      const q = searchInput.value.trim().toLowerCase();
-      const cat = categoryFilter.value;
+    function compressImage(file, maxSide = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxSide) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else if (height >= width && height > maxSide) {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-      const filtered = allAds.filter(ad => {
-        const matchText = !q ||
-          (ad.title || '').toLowerCase().includes(q) ||
-          (ad.description || '').toLowerCase().includes(q) ||
-          (ad.location || '').toLowerCase().includes(q);
-        const matchCat = !cat || ad.category === cat;
-        return matchText && matchCat;
+    photoInput.onchange = async () => {
+      const file = photoInput.files?.[0];
+      if (!file) return;
+      compressedPhotoDataUrl = await compressImage(file);
+      previewImg.src = compressedPhotoDataUrl;
+      previewImg.classList.add('show');
+    };
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function render() {
+      const q = searchBox.value.trim().toLowerCase();
+      const cat = catFilter.value;
+
+      const list = ads.filter(a => {
+        const okCat = !cat || a.category === cat;
+        const okQ = !q ||
+          (a.title || '').toLowerCase().includes(q) ||
+          (a.location || '').toLowerCase().includes(q) ||
+          (a.description || '').toLowerCase().includes(q);
+        return okCat && okQ;
       });
 
-      adsGrid.innerHTML = '';
-      if (filtered.length === 0) {
-        adsGrid.innerHTML = '<p style="color:#64748b">لا توجد إعلانات مطابقة حالياً.</p>';
+      if (!list.length) {
+        adsGrid.innerHTML = '<p style="color: var(--muted)">مفيش إعلانات مطابقة دلوقتي.</p>';
         return;
       }
 
-      for (const ad of filtered) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        const imgSrc = ad.image_url || 'https://via.placeholder.com/300x200?text=سوق+مصر';
-        card.innerHTML = `
-          <img src="${imgSrc}" alt="${ad.title || ''}" />
+      adsGrid.innerHTML = list.map(a => `
+        <article class="card">
+          <img class="card-img" src="${a.image_url || 'https://placehold.co/600x400/192442/f59e0b?text=Souq+Masr'}" alt="${escapeHtml(a.title)}" />
           <div class="card-body">
-            <div class="price">${ad.price ? ad.price + ' ج.م' : 'غير محدد'}</div>
-            <div class="title">${ad.title || 'بدون عنوان'}</div>
-            <div class="meta">${ad.category || ''} ${ad.location ? '• ' + ad.location : ''}</div>
-            ${ad.phone ? `<div class="meta">📞 ${ad.phone}</div>` : ''}
+            <div class="price-row">
+              <span class="price">${a.price ? Number(a.price).toLocaleString('ar-EG') + ' ج.م' : 'السعر حسب الاتفاق'}</span>
+              <span class="chip">${escapeHtml(a.category || 'عام')}</span>
+            </div>
+            <div class="title">${escapeHtml(a.title || 'بدون عنوان')}</div>
+            ${a.description ? `<div class="desc">${escapeHtml(a.description)}</div>` : ''}
+            <div class="meta">
+              ${a.location ? `<span>📍 ${escapeHtml(a.location)}</span>` : ''}
+              ${a.phone ? `<span>📞 ${escapeHtml(a.phone)}</span>` : ''}
+            </div>
           </div>
-        `;
-        adsGrid.appendChild(card);
-      }
+        </article>
+      `).join('');
     }
 
     async function loadAds() {
@@ -267,49 +408,48 @@
 
       if (error) {
         setStatus('خطأ في قاعدة البيانات: ' + error.message, 'err');
-        console.error(error);
         return;
       }
-
-      allAds = data || [];
-      setStatus(`تم الاتصال بنجاح — عدد الإعلانات: ${allAds.length}`, 'ok');
-      renderAds();
+      ads = data || [];
+      setStatus(`متصل بقاعدة البيانات • ${ads.length} إعلان`, 'ok');
+      render();
     }
 
     adForm.onsubmit = async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('submitAdBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري النشر...';
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جاري النشر...';
 
-      const newAd = {
-        title: document.getElementById('adTitle').value.trim(),
-        price: Number(document.getElementById('adPrice').value),
-        category: document.getElementById('adCategory').value,
-        location: document.getElementById('adLocation').value.trim(),
-        phone: document.getElementById('adPhone').value.trim(),
-        image_url: document.getElementById('adImage').value.trim() || null,
-        description: document.getElementById('adDesc').value.trim(),
+      const payload = {
+        title: document.getElementById('titleInput').value.trim(),
+        price: Number(document.getElementById('priceInput').value) || null,
+        category: document.getElementById('catInput').value,
+        location: document.getElementById('placeInput').value.trim(),
+        phone: document.getElementById('phoneInput').value.trim() || null,
+        description: document.getElementById('descInput').value.trim() || null,
+        image_url: compressedPhotoDataUrl
       };
 
-      const { error } = await supabase.from('ads').insert([newAd]);
-      btn.disabled = false;
-      btn.textContent = 'نشر الإعلان';
+      const { error } = await supabase.from('ads').insert([payload]);
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'نشر الآن';
 
       if (error) {
-        alert('حصل خطأ أثناء النشر: ' + error.message);
-        console.error(error);
+        alert('مشكلة أثناء النشر: ' + error.message);
         return;
       }
 
       adForm.reset();
-      adModal.classList.remove('open');
+      compressedPhotoDataUrl = null;
+      previewImg.src = '';
+      previewImg.classList.remove('show');
+      modalBg.classList.remove('open');
       await loadAds();
     };
 
-    searchInput.oninput = renderAds;
-    categoryFilter.onchange = renderAds;
-
+    searchBox.oninput = render;
+    catFilter.onchange = render;
     loadAds();
   </script>
 </body>
